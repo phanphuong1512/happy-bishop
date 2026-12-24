@@ -56,3 +56,17 @@ VALUES
   'https://assets.happybishops.com/media/blog_4.webp',
   '["Sau thời gian chuẩn bị, Giải cờ vua Đồng đội các CLB Học sinh Sinh viên tranh cup Happy Bishops 2025 đã chính thức ghi nhận sự góp mặt của 36 đội tuyển đến từ 19 câu lạc bộ và cộng đồng cờ vua trên địa bàn Hà Nội, với tổng cộng hơn 120 kỳ thủ tham gia.", "Danh sách các câu lạc bộ tham gia bao gồm: CLB Cờ vua THPT Chuyên Hà Nội Amsterdam (ACA), CLB THPT Chuyên Nguyễn Huệ (COC), CLB THPT Chuyên Sư phạm (Hội Bàn Cờ), CLB THPT Kim Liên (KCC), CLB THPT Chu Văn An (CVA), CLB THPT Yên Hòa (YCC), CLB THPT Marie Curie (MCIS), CLB Đại học Ngoại thương (FCA), CLB Đại học Hà Nội (HCC), CLB Đại học Quốc gia Hà Nội (VCC) cùng nhiều đơn vị khác.", "Đây là giải đấu đồng đội quy mô lớn đầu tiên trong năm 2025 do Happy Bishops tổ chức nhằm tạo sân chơi kết nối các bạn trẻ yêu cờ vua trên toàn thành phố."]','', ''
 );
+
+-- Tournaments and workshops. The app creates and seeds this table by itself on
+-- first use (see lib/events.ts); it is listed here for reference.
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  type TEXT NOT NULL CHECK (type IN ('tournament', 'workshop')),
+  slug TEXT UNIQUE NOT NULL,
+  title TEXT NOT NULL,
+  short_title TEXT NOT NULL,
+  date TEXT NOT NULL,
+  details TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);

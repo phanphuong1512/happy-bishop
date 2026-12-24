@@ -5,16 +5,30 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage, type Language } from "@/context/language-context";
-import { assets, useT } from "./shared";
+import { ExternalLink } from "lucide-react";
+import { assets, links, useT } from "./shared";
 
-const navItems = [
+const navItems: { href: string; vi: string; en: string; external?: boolean }[] = [
   { href: "/", vi: "Trang chủ", en: "Home" },
   { href: "/gioi-thieu", vi: "Giới thiệu", en: "About" },
   { href: "/su-kien", vi: "Sự kiện", en: "Events" },
   { href: "/blog", vi: "Tin tức", en: "News" },
+  { href: links.learn, vi: "Học cờ", en: "Learn chess", external: true },
   { href: "/#cong-dong", vi: "Cộng đồng", en: "Community" },
   { href: "/lien-he", vi: "Liên hệ", en: "Contact" },
 ];
+
+const newTab = { target: "_blank", rel: "noopener noreferrer" };
+
+function NewTabMark() {
+  const t = useT();
+  return (
+    <>
+      <ExternalLink className="ml-[0.35em] inline size-[0.85em] shrink-0" strokeWidth={2.5} aria-hidden="true" />
+      <span className="sr-only">{t("(mở tab mới)", "(opens in a new tab)")}</span>
+    </>
+  );
+}
 
 const languages: Language[] = ["VIE", "ENG"];
 
@@ -70,10 +84,12 @@ export function SiteHeader() {
             key={item.href}
             href={item.href}
             prefetch={false}
+            {...(item.external && newTab)}
             aria-current={isCurrent(item.href) ? "page" : undefined}
             className="focus-ring inline-flex items-center rounded-sm text-[1.08rem] leading-[1.1] font-bold tracking-[0.01em] whitespace-nowrap text-white decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline max-[1080px]:text-[1rem]"
           >
             {t(item.vi, item.en)}
+            {item.external && <NewTabMark />}
           </Link>
         ))}
       </nav>
@@ -139,11 +155,13 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   prefetch={false}
+                  {...(item.external && newTab)}
                   onClick={() => setOpen(false)}
                   aria-current={isCurrent(item.href) ? "page" : undefined}
                   className="px-9 py-3 text-[1.5rem] leading-tight font-bold hover:bg-white/10 focus-visible:bg-white/15 focus-visible:outline-none aria-[current=page]:text-[#ffb3ad]"
                 >
                   {t(item.vi, item.en)}
+                  {item.external && <NewTabMark />}
                 </Link>
               ))}
             </nav>

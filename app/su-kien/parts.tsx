@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { useT } from "@/components/site/shared";
-import type { Tournament } from "./data";
+import type { EventInput } from "./data";
 
 /** Day/month set large, year underneath: events are found by when they happened. */
 export function EventDate({ date, className = "" }: { date: string; className?: string }) {
@@ -15,10 +16,53 @@ export function EventDate({ date, className = "" }: { date: string; className?: 
   );
 }
 
+export function Upcoming() {
+  const t = useT();
+  return (
+    <span className="mb-2 inline-block rounded-full bg-ruby px-3.5 py-1 text-[0.9375rem] leading-snug font-medium text-cream">
+      {t("Sắp diễn ra", "Upcoming")}
+    </span>
+  );
+}
+
+/** Stands in for a list that is empty or could not be loaded. */
+export function EventsNotice({ failed }: { failed: boolean }) {
+  const t = useT();
+  return (
+    <p className="mt-10 rounded-3xl bg-blush p-8 text-[1.0625rem] leading-relaxed text-wine">
+      {failed
+        ? t(
+            "Chưa tải được danh sách sự kiện. Tải lại trang sau ít phút.",
+            "The events could not be loaded. Reload the page in a few minutes.",
+          )
+        : t(
+            "Chưa có sự kiện nào ở mục này. Lịch mới được báo trong nhóm Zalo của CLB.",
+            "Nothing here yet. New dates are announced in the club’s Zalo group.",
+          )}
+    </p>
+  );
+}
+
+export function EventLinks({ links }: { links: EventInput["links"] }) {
+  if (links.length === 0) return null;
+  return (
+    <p className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+      {links.map(({ text, url }) => (
+        <Link key={url + text} href={url} className="prose-link">
+          {text}
+        </Link>
+      ))}
+    </p>
+  );
+}
+
+/** Rows without a value are left out. */
 export function Facts({ items }: { items: [label: string, value: string][] }) {
+  const filled = items.filter(([, value]) => value);
+  if (filled.length === 0) return null;
   return (
     <dl className="grid gap-x-10 gap-y-5 rounded-2xl bg-blush p-6 min-[680px]:grid-cols-2 min-[680px]:p-8">
-      {items.map(([label, value]) => (
+      {filled.map(([label, value]) => (
         <div key={label}>
           <dt className="text-[0.9375rem]">{label}</dt>
           <dd className="mt-0.5 text-[1.0625rem] leading-snug font-bold text-oxblood">{value}</dd>
@@ -43,11 +87,11 @@ const steps = [
   { key: "third", place: 3, block: "h-[62px] bg-rose text-wine", order: "min-[560px]:order-3" },
 ] as const;
 
-export function Podium({ results }: { results: NonNullable<Tournament["results"]> }) {
+export function Podium({ results }: { results: EventInput["results"] }) {
   const t = useT();
   const filled = steps.filter((step) => results[step.key]);
 
-  if (filled.length === 1) {
+  if (filled.length === 1 && results.first) {
     return (
       <div className="on-dark flex flex-wrap items-baseline gap-x-6 gap-y-1 rounded-2xl rounded-tl-[48px] bg-oxblood px-8 py-7 text-cream">
         <span>{t("Vô địch", "Champion")}</span>

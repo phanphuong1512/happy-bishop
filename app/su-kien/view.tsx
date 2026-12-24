@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { PageHero, SitePage } from "@/components/site/page";
 import { links, useNextMeetup, useT } from "@/components/site/shared";
-import { tournaments, workshops } from "./data";
-import { EventDate } from "./parts";
+import type { EventItem } from "./data";
+import { EventDate, EventsNotice, Upcoming } from "./parts";
 
-export function EventsView() {
+export function EventsView({ events, today }: { events: EventItem[] | null; today: string }) {
   const t = useT();
   const meetup = useNextMeetup();
+  const tournaments = events?.filter(({ type }) => type === "tournament");
+  const workshops = events?.filter(({ type }) => type === "workshop");
   const h2 = "text-[clamp(2.25rem,5vw,4rem)] leading-[1.1] font-bold text-oxblood";
 
   return (
@@ -74,8 +76,9 @@ export function EventsView() {
           </p>
         </div>
 
-        <ul className="mt-10 border-t-2 border-oxblood">
-          {tournaments.map((event) => (
+        {!tournaments?.length && <EventsNotice failed={!tournaments} />}
+        <ul className="mt-10 border-t-2 border-oxblood empty:hidden">
+          {tournaments?.map((event) => (
             <li key={event.id} className="border-b border-oxblood/30">
               <Link
                 href={`/su-kien/giai-dau#${event.slug}`}
@@ -83,14 +86,15 @@ export function EventsView() {
               >
                 <EventDate date={event.date} className="text-[1.75rem] text-ruby min-[900px]:text-[2.75rem]" />
                 <div>
+                  {event.date >= today && <Upcoming />}
                   <h3 className="text-[1.25rem] leading-snug font-bold text-balance text-oxblood min-[900px]:text-[1.625rem]">
                     {event.shortTitle}
                   </h3>
-                  <p className="mt-1.5 leading-snug">{event.format}</p>
+                  {event.format && <p className="mt-1.5 leading-snug">{event.format}</p>}
                 </div>
                 <div className="col-start-2 leading-snug min-[900px]:col-start-3">
                   <p>{event.participants}</p>
-                  {event.results?.first && (
+                  {event.results.first && (
                     <p className="mt-1.5">
                       {t("Vô địch:", "Winner:")}{" "}
                       <strong className="text-oxblood">{event.results.first}</strong>
@@ -118,13 +122,23 @@ export function EventsView() {
             </p>
           </div>
           <ul className="space-y-4">
-            {workshops.map((event) => (
+            {!workshops?.length && (
+              <li>
+                <EventsNotice failed={!workshops} />
+              </li>
+            )}
+            {workshops?.map((event) => (
               <li key={event.id}>
                 <Link
                   href={`/su-kien/workshop#${event.slug}`}
                   className="focus-ring group block rounded-2xl rounded-tl-[56px] bg-cream p-8 min-[900px]:p-11"
                 >
                   <EventDate date={event.date} className="text-[2.25rem] text-ruby" />
+                  {event.date >= today && (
+                    <div className="mt-6 -mb-3">
+                      <Upcoming />
+                    </div>
+                  )}
                   <h3 className="mt-6 text-[1.5rem] leading-snug font-bold text-balance text-oxblood decoration-coral decoration-2 underline-offset-4 group-hover:underline">
                     {event.shortTitle}
                   </h3>

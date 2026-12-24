@@ -1,30 +1,10 @@
-export type Tournament = {
-  id: string;
-  slug: string;
-  title: string;
-  /** Short name for lists and the on-page index */
-  shortTitle: string;
-  /** YYYY-MM-DD */
-  date: string;
-  time: string;
-  location: string;
-  format: string;
-  participants: string;
-  intro: string[];
-  results?: {
-    first?: string;
-    second?: string;
-    third?: string;
-    femaleBest?: string;
-  };
-  sidePrizes?: string[];
-  highlightsText?: string;
-  workshopLink?: string;
-  drawLink?: string;
-};
+export type EventType = "tournament" | "workshop";
 
-export type Workshop = {
-  id: string;
+export type EventLink = { text: string; url: string };
+
+/** What an admin fills in. Everything after `date` may be left empty. */
+export type EventInput = {
+  type: EventType;
   slug: string;
   title: string;
   /** Short name for lists and the on-page index */
@@ -35,14 +15,48 @@ export type Workshop = {
   location: string;
   format: string;
   participants: string;
+  coverImage: string;
   intro: string[];
-  contents: string[];
   highlightsText: string;
+  links: EventLink[];
+  /** Tournaments only */
+  results: { first: string; second: string; third: string; femaleBest: string };
+  sidePrizes: string[];
+  /** Workshops only */
+  contentsIntro: string;
+  contents: string[];
+  contentsOutro: string;
 };
 
-export const tournaments: Tournament[] = [
+export type EventItem = EventInput & { id: number };
+
+export const emptyEvent: EventInput = {
+  type: "tournament",
+  slug: "",
+  title: "",
+  shortTitle: "",
+  date: "",
+  time: "",
+  location: "",
+  format: "",
+  participants: "",
+  coverImage: "",
+  intro: [],
+  highlightsText: "",
+  links: [],
+  results: { first: "", second: "", third: "", femaleBest: "" },
+  sidePrizes: [],
+  contentsIntro: "",
+  contents: [],
+  contentsOutro: "",
+};
+
+type Seed = Partial<Omit<EventInput, "type" | "results">> & {
+  results?: Partial<EventInput["results"]>;
+};
+
+const tournaments: Seed[] = [
   {
-    id: "nhanh-nhu-chop-2026",
     slug: "nhanh-nhu-chop-2026",
     shortTitle: "Nhanh Như Chớp",
     date: "2026-02-01",
@@ -66,7 +80,6 @@ export const tournaments: Tournament[] = [
       "Bên cạnh những ván cờ nhanh và đầy kịch tính, giải đấu cũng là dịp để các thành viên trong cộng đồng gặp gỡ, giao lưu và chia sẻ niềm đam mê cờ vua. Happy Bishops xin cảm ơn tất cả các kỳ thủ đã tham gia và góp phần tạo nên một giải đấu thú vị với format mới mẻ. “Nhanh Như Chớp” hứa hẹn sẽ là một ý tưởng đáng để tiếp tục phát triển trong các sự kiện tiếp theo của cộng đồng.",
   },
   {
-    id: "dong-doi-hssv-2025",
     slug: "dong-doi-hssv-2025",
     shortTitle: "Đồng đội HSSV tranh Cup 2025",
     date: "2025-12-28",
@@ -85,11 +98,12 @@ export const tournaments: Tournament[] = [
     results: {
       first: "FTU Chess Academy (FCA 2)",
     },
-    workshopLink: "/su-kien/workshop",
-    drawLink: "/blog/boc-tham-chia-bang-happy-bishops-2025",
+    links: [
+      { text: "Đọc về workshop trước giải", url: "/su-kien/workshop" },
+      { text: "Xem kết quả chia bảng đấu", url: "/blog/boc-tham-chia-bang-happy-bishops-2025" },
+    ],
   },
   {
-    id: "lady-chess-2025",
     slug: "lady-chess-2025",
     shortTitle: "Lady Chess 2025",
     date: "2025-10-26",
@@ -107,7 +121,6 @@ export const tournaments: Tournament[] = [
       "Lady Chess 2025 đã khép lại với nhiều cảm xúc đẹp, không chỉ đối với các bạn tham gia mà còn với cả đội ngũ tổ chức. Happy Bishops xin gửi lời cảm ơn chân thành đến tất cả các nữ kỳ thủ đã góp phần tạo nên một bầu không khí vui vẻ và tích cực. Cộng đồng cũng xin cảm ơn Lilla Lycka Coffee đã đồng hành cùng giải đấu và mang đến một không gian tuyệt vời cho sự kiện.",
   },
   {
-    id: "under-1800-2025",
     slug: "under-1800-2025",
     shortTitle: "Under 1800",
     date: "2025-09-28",
@@ -131,7 +144,6 @@ export const tournaments: Tournament[] = [
       "Bên cạnh những ván cờ hấp dẫn, giải đấu cũng là dịp để các thành viên trong cộng đồng gặp gỡ, trò chuyện và kết nối với những người bạn mới cùng chung niềm đam mê cờ vua. Happy Bishops xin cảm ơn tất cả các kỳ thủ đã tham gia và góp phần tạo nên một buổi sáng thi đấu vui vẻ, tích cực và đầy năng lượng.",
   },
   {
-    id: "ra-mat-cong-dong-2025",
     slug: "ra-mat-cong-dong-2025",
     shortTitle: "Giải ra mắt cộng đồng",
     date: "2025-07-27",
@@ -159,9 +171,8 @@ export const tournaments: Tournament[] = [
   },
 ];
 
-export const workshops: Workshop[] = [
+const workshops: Seed[] = [
   {
-    id: "boc-tham-trong-tai-co-ban-2025",
     slug: "boc-tham-trong-tai-co-ban-2025",
     shortTitle: "Bốc thăm & Trọng tài cơ bản",
     date: "2025-11-30",
@@ -175,6 +186,10 @@ export const workshops: Workshop[] = [
       "Buổi workshop được tổ chức nhằm hỗ trợ các câu lạc bộ hiểu rõ hơn về quy trình tổ chức giải đấu, từ cách bốc thăm chia bảng bằng Swiss Manager đến các nguyên tắc cơ bản trong công tác trọng tài và điều hành giải.",
       "Với sự tham gia của 28 thành viên đến từ 7 CLB cờ học sinh – sinh viên, workshop không chỉ là một buổi chia sẻ kiến thức mà còn là cơ hội để các câu lạc bộ gặp gỡ, kết nối và cùng chuẩn bị cho giải đấu đồng đội sắp tới.",
     ],
+    contentsIntro:
+      "Workshop diễn ra trong không khí cởi mở và tương tác, bắt đầu bằng một hoạt động ice breaker nhẹ nhàng để các thành viên làm quen với nhau trước khi bước vào phần nội dung chính. Trong buổi workshop, các CLB đã cùng tìm hiểu:",
+    contentsOutro:
+      "Buổi workshop kết thúc bằng một minigame tổng hợp kiến thức, mang lại không khí vui vẻ và giúp các thành viên ôn lại những nội dung vừa học.",
     contents: [
       "Cách sử dụng Swiss Manager để bốc thăm và quản lý giải đấu",
       "Các nguyên tắc cơ bản của trọng tài cờ vua trong thi đấu phong trào",
@@ -184,3 +199,14 @@ export const workshops: Workshop[] = [
       "Bên cạnh phần chia sẻ kiến thức, workshop còn là dịp để các CLB cờ học sinh – sinh viên tại Hà Nội gặp gỡ và trao đổi kinh nghiệm tổ chức hoạt động. Happy Bishops xin gửi lời cảm ơn tới anh Lã Mạnh Tuấn, người đã mang đến những góc nhìn thực tế và nhiều lời khuyên hữu ích về việc tổ chức các giải đấu cờ vua cho cộng đồng. Chặng 1 đã khép lại với nhiều năng lượng tích cực, và hành trình chuẩn bị cho Giải cờ vua đồng đội các CLB HSSV vẫn còn tiếp tục ở phía trước.",
   },
 ];
+
+/** Events written into the database the first time its table is created. */
+export const seedEvents: EventInput[] = [
+  ...tournaments.map((seed) => ({ type: "tournament" as const, seed })),
+  ...workshops.map((seed) => ({ type: "workshop" as const, seed })),
+].map(({ type, seed }) => ({
+  ...emptyEvent,
+  ...seed,
+  type,
+  results: { ...emptyEvent.results, ...seed.results },
+}));

@@ -1,47 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import { useT } from "@/components/site/shared";
+import { coverWidths, resizedCover } from "@/lib/site";
 import type { BlogPost } from "./data";
-
-type Status = "loading" | "ready" | "error";
-
-export function useBlogPosts() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [status, setStatus] = useState<Status>("loading");
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/blogs")
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((body: { data?: BlogPost[] }) => {
-        if (cancelled) return;
-        setPosts(body.data ?? []);
-        setStatus("ready");
-      })
-      .catch((error) => {
-        if (cancelled) return;
-        console.error("Blog list fetch failed:", error);
-        setStatus("error");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [attempt]);
-
-  const retry = useCallback(() => {
-    setStatus("loading");
-    setAttempt((n) => n + 1);
-  }, []);
-
-  return { posts, status, retry };
-}
 
 /** Cover photo; falls back to a board pattern when the image cannot load. */
 export function Cover({
@@ -56,17 +20,26 @@ export function Cover({
   priority?: boolean;
 }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const small = resizedCover(src, 800);
   return (
     <div className={`checker relative overflow-hidden bg-blush [--sq-dark:#f6c3b8] [--sq-light:#fde4d6] [--sq:96px] ${className}`}>
       {src && failedSrc !== src && (
-        <Image
-          src={src}
-          alt=""
-          fill
-          priority={priority}
+        // eslint-disable-next-line @next/next/no-img-element -- sizes come from /api/cover
+        <img
+          key={src}
+          // The photo may already have failed before React took over the page.
+          ref={(image) => {
+            if (image?.complete && !image.naturalWidth) setFailedSrc(src);
+          }}
+          src={small ?? src}
+          srcSet={small ? coverWidths.map((w) => `${resizedCover(src, w)} ${w}w`).join(", ") : undefined}
           sizes={sizes}
+          alt=""
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          decoding="async"
           onError={() => setFailedSrc(src)}
-          className="object-cover"
+          className="absolute inset-0 size-full! object-cover"
         />
       )}
     </div>
@@ -95,8 +68,10 @@ export function PostCard({ post }: { post: BlogPost }) {
   );
 }
 
-export function LoadError({ onRetry }: { onRetry: () => void }) {
+export function LoadError() {
   const t = useT();
+  const router = useRouter();
+  const [retrying, startRetry] = useTransition();
   return (
     <div role="alert" className="max-w-[52ch] rounded-3xl rounded-tl-[56px] bg-blush p-10">
       <h2 className="text-[1.5rem] leading-snug font-bold text-oxblood">
@@ -105,8 +80,8 @@ export function LoadError({ onRetry }: { onRetry: () => void }) {
       <p className="mt-2 leading-relaxed">
         {t("Kiểm tra kết nối mạng rồi thử lại.", "Check your connection, then try again.")}
       </p>
-      <button type="button" onClick={onRetry} className="btn focus-ring mt-6">
-        {t("Tải lại", "Try again")}
+      <button type="button" disabled={retrying} onClick={() => startRetry(() => router.refresh())} className="btn focus-ring mt-6">
+        {retrying ? t("Đang tải", "Loading") : t("Tải lại", "Try again")}
       </button>
     </div>
   );

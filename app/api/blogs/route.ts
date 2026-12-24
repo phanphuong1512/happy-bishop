@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { isAuthorized } from "@/lib/admin-auth";
+import { listPosts } from "@/lib/blogs";
 
 let localDevBlogs: any[] = [];
 
@@ -26,46 +27,12 @@ async function getD1Database() {
 }
 
 export async function GET() {
-  const db = await getD1Database();
-
-  if (db) {
-    try {
-      const { results } = await db.prepare("SELECT * FROM blogs ORDER BY id DESC").all();
-      if (results) {
-        const formatted = results.map((row: any) => ({
-          id: row.id,
-          slug: row.slug,
-          title: row.title,
-          date: row.date,
-          summary: row.summary,
-          coverImage: row.cover_image,
-          content: (() => { try { return typeof row.content === "string" ? JSON.parse(row.content) : row.content; } catch { return [row.content]; } })(),
-          recapLink: row.recap_link_text ? {
-            text: row.recap_link_text,
-            targetSlug: row.recap_link_target_slug,
-          } : undefined,
-        }));
-        return NextResponse.json({ success: true, data: formatted, source: "d1" });
-      }
-    } catch (error: any) {
-      console.error("D1 Query Error:", error);
-    }
-  }
-
-  // When running on localhost:3000 without local D1 binding, fetch live D1 data from production
   try {
-    const prodRes = await fetch("https://happybishops.com/api/blogs", { cache: "no-store" });
-    if (prodRes.ok) {
-      const prodData = await prodRes.json();
-      if (prodData.data && prodData.data.length > 0) {
-        return NextResponse.json({ success: true, data: prodData.data, source: "production-d1-proxy" });
-      }
-    }
-  } catch (err) {
-    console.error("Error fetching live D1 fallback:", err);
+    return NextResponse.json({ success: true, data: await listPosts() });
+  } catch (error) {
+    console.error("Listing articles failed:", error);
+    return NextResponse.json({ success: false, message: "Chưa tải được bài viết." }, { status: 500 });
   }
-
-  return NextResponse.json({ success: true, data: localDevBlogs, source: "local" });
 }
 
 export async function POST(request: Request) {

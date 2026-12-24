@@ -28,14 +28,28 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
+const description =
+  "Cộng đồng cờ vua thân thiện tại Hà Nội: giao lưu mỗi tối thứ Tư, giải đấu và workshop cho mọi trình độ.";
+
 export const metadata: Metadata = {
   title: { default: "Happy Bishops", template: "%s | Happy Bishops" },
-  description: "Happy Bishops chess community website",
+  description,
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    siteName: "Happy Bishops",
+    locale: "vi_VN",
+    url: "./",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Happy Bishops" }],
+  },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: "/favicon.ico",
   },
 };
 
+import { siteUrl } from "@/lib/site";
 import { PageLoader } from "@/components/site/page-loader";
 import { LanguageProvider } from "@/context/language-context";
 

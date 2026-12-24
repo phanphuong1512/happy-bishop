@@ -327,7 +327,7 @@ export default function AdminEventsPage() {
                     <Link
                       href={`/su-kien/${typePath[event.type]}#${event.slug}`}
                       target="_blank"
-                      className="focus-ring rounded-sm decoration-coral decoration-2 underline-offset-4 hover:underline"
+                      className="focus-ring inline-block rounded-sm py-1 decoration-coral decoration-2 underline-offset-4 hover:underline"
                     >
                       {event.shortTitle}
                     </Link>

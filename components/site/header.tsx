@@ -86,7 +86,7 @@ export function SiteHeader() {
             prefetch={false}
             {...(item.external && newTab)}
             aria-current={isCurrent(item.href) ? "page" : undefined}
-            className="focus-ring inline-flex items-center rounded-sm text-[1.08rem] leading-[1.1] font-bold tracking-[0.01em] whitespace-nowrap text-white decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline max-[1080px]:text-[1rem]"
+            className="focus-ring inline-flex min-h-[44px] items-center rounded-sm text-[1.08rem] leading-[1.1] font-bold tracking-[0.01em] whitespace-nowrap text-white decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline max-[1080px]:text-[1rem]"
           >
             {t(item.vi, item.en)}
             {item.external && <NewTabMark />}

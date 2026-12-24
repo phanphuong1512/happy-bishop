@@ -1,45 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { SitePage } from "@/components/site/page";
 import { useT } from "@/components/site/shared";
 import type { BlogPost } from "../data";
-import { Cover, LoadError, PostCard, useBlogPosts } from "../parts";
+import { Cover, LoadError, PostCard } from "../parts";
 
-type State =
-  | { status: "loading" | "missing" | "error" }
-  | { status: "ready"; post: BlogPost };
-
-export function PostView({ slug }: { slug: string }) {
+/** `post` is null when the article could not be loaded. */
+export function PostView({ post, others }: { post: BlogPost | null; others: BlogPost[] }) {
   const t = useT();
-  const [state, setState] = useState<State>({ status: "loading" });
-  const [attempt, setAttempt] = useState(0);
-  const { posts } = useBlogPosts();
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch(`/api/blogs/${encodeURIComponent(slug)}`)
-      .then(async (res): Promise<State> => {
-        if (res.status === 404) return { status: "missing" };
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const body: { data?: BlogPost } = await res.json();
-        return body.data ? { status: "ready", post: body.data } : { status: "missing" };
-      })
-      .then((next) => {
-        if (!cancelled) setState(next);
-      })
-      .catch((error) => {
-        if (cancelled) return;
-        console.error("Article fetch failed:", error);
-        setState({ status: "error" });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [slug, attempt]);
-
-  const others = posts.filter((other) => other.slug !== slug).slice(0, 3);
 
   return (
     <SitePage>
@@ -48,44 +17,13 @@ export function PostView({ slug }: { slug: string }) {
           {t("Tất cả tin tức", "All news")}
         </Link>
 
-        {state.status === "loading" && (
-          <div role="status" className="mt-8">
-            <span className="sr-only">{t("Đang tải bài viết", "Loading article")}</span>
-            <div className="skeleton h-14 max-w-[900px]" />
-            <div className="skeleton mt-4 h-14 max-w-[600px]" />
-            <div className="skeleton mt-12 aspect-[2/1] rounded-3xl!" />
-          </div>
-        )}
-
-        {state.status === "error" && (
+        {post ? (
+          <Article post={post} />
+        ) : (
           <div className="mt-8">
-            <LoadError
-              onRetry={() => {
-                setState({ status: "loading" });
-                setAttempt((n) => n + 1);
-              }}
-            />
+            <LoadError />
           </div>
         )}
-
-        {state.status === "missing" && (
-          <div className="mt-8 max-w-[52ch] rounded-3xl rounded-tl-[56px] bg-blush p-10">
-            <h1 className="text-[1.75rem] leading-snug font-bold text-oxblood">
-              {t("Không tìm thấy bài viết", "Article not found")}
-            </h1>
-            <p className="mt-2 leading-relaxed">
-              {t(
-                "Bài viết có thể đã được đổi đường dẫn hoặc gỡ xuống.",
-                "It may have moved or been taken down.",
-              )}
-            </p>
-            <Link href="/blog" className="btn focus-ring mt-6">
-              {t("Xem tất cả tin tức", "See all news")}
-            </Link>
-          </div>
-        )}
-
-        {state.status === "ready" && <Article post={state.post} />}
       </div>
 
       {others.length > 0 && (

@@ -328,6 +328,23 @@ export function EditorDialog({
   );
 }
 
+/** Phone photos run to 8 MB; 2000px WebP looks the same on the site at a fraction of that. */
+async function shrinkPhoto(file: File): Promise<File> {
+  if (file.type === "image/gif") return file;
+  try {
+    const photo = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, 2000 / Math.max(photo.width, photo.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(photo.width * scale);
+    canvas.height = Math.round(photo.height * scale);
+    canvas.getContext("2d")!.drawImage(photo, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/webp", 0.85));
+    return blob && blob.size < file.size ? new File([blob], "photo", { type: blob.type }) : file;
+  } catch {
+    return file;
+  }
+}
+
 export function ImageField({
   title,
   value,
@@ -353,8 +370,8 @@ export function ImageField({
 
     setUploading(true);
     const body = new FormData();
-    body.append("file", file);
     try {
+      body.append("file", await shrinkPhoto(file));
       const res = await fetch("/api/admin/upload", { method: "POST", body });
       const data = await res.json();
       if (res.ok && data.success && data.url) {

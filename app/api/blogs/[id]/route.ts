@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { isAuthorized } from "@/lib/admin-auth";
+import { getPost } from "@/lib/blogs";
 import { getLocalDevBlogs, setLocalDevBlogs } from "../route";
 
 async function getD1Database() {
@@ -21,59 +22,23 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const db = await getD1Database();
-
-  if (db) {
-    try {
-      const row: any = await db.prepare(
-        "SELECT * FROM blogs WHERE id = ? OR slug = ?"
-      )
-        .bind(id, id)
-        .first();
-
-      if (row) {
-        const formatted = {
-          id: row.id,
-          slug: row.slug,
-          title: row.title,
-          date: row.date,
-          summary: row.summary,
-          coverImage: row.cover_image,
-          content: (() => { try { return typeof row.content === "string" ? JSON.parse(row.content) : row.content; } catch { return [row.content]; } })(),
-          recapLink: row.recap_link_text ? {
-            text: row.recap_link_text,
-            targetSlug: row.recap_link_target_slug,
-          } : undefined,
-          recapLinkText: row.recap_link_text || "",
-          recapLinkTargetSlug: row.recap_link_target_slug || "",
-        };
-        return NextResponse.json({ success: true, data: formatted });
-      }
-    } catch (error) {
-      console.error("D1 Fetch ID Error:", error);
-    }
-  }
-
-  // Localhost fallback: fetch from production live D1
   try {
-    const prodRes = await fetch(`https://happybishops.com/api/blogs/${id}`, { cache: "no-store" });
-    if (prodRes.ok) {
-      const prodData = await prodRes.json();
-      if (prodData.data) {
-        return NextResponse.json({ success: true, data: prodData.data });
-      }
+    const post = await getPost(id);
+    if (!post) {
+      return NextResponse.json({ success: false, message: "Không tìm thấy bài viết" }, { status: 404 });
     }
-  } catch (err) {
-    console.error("Error fetching live D1 detail fallback:", err);
+    return NextResponse.json({
+      success: true,
+      data: {
+        ...post,
+        recapLinkText: post.recapLink?.text ?? "",
+        recapLinkTargetSlug: post.recapLink?.targetSlug ?? "",
+      },
+    });
+  } catch (error) {
+    console.error("Loading an article failed:", error);
+    return NextResponse.json({ success: false, message: "Chưa tải được bài viết." }, { status: 500 });
   }
-
-  const localBlogs = getLocalDevBlogs();
-  const found = localBlogs.find((p) => String(p.id) === id || p.slug === id);
-  if (found) {
-    return NextResponse.json({ success: true, data: found });
-  }
-
-  return NextResponse.json({ success: false, message: "Không tìm thấy bài viết" }, { status: 404 });
 }
 
 export async function PUT(

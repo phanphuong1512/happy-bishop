@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { PageHero, SitePage } from "@/components/site/page";
 import { links, useT } from "@/components/site/shared";
-import { Cover, LoadError, PostCard, useBlogPosts } from "./parts";
+import type { BlogPost } from "./data";
+import { Cover, LoadError, PostCard } from "./parts";
 
 /** Column counts that never leave a single card alone on the last row. */
 const olderColumns: Record<number, string> = {
@@ -12,10 +13,10 @@ const olderColumns: Record<number, string> = {
   8: "min-[1000px]:grid-cols-4 min-[1000px]:gap-x-7",
 };
 
-export function BlogView() {
+/** `posts` is null when the articles could not be loaded. */
+export function BlogView({ posts }: { posts: BlogPost[] | null }) {
   const t = useT();
-  const { posts, status, retry } = useBlogPosts();
-  const [latest, ...older] = posts;
+  const [latest, ...older] = posts ?? [];
 
   return (
     <SitePage>
@@ -29,21 +30,9 @@ export function BlogView() {
       />
 
       <div className="wrap pb-20 min-[900px]:pb-28">
-        {status === "loading" && (
-          <div role="status" className="grid items-center gap-8 min-[900px]:grid-cols-[1.4fr_1fr] min-[900px]:gap-14">
-            <span className="sr-only">{t("Đang tải bài viết", "Loading articles")}</span>
-            <div className="skeleton aspect-[16/10] rounded-3xl!" />
-            <div className="space-y-4">
-              <div className="skeleton h-10" />
-              <div className="skeleton h-10 w-4/5" />
-              <div className="skeleton mt-8 h-24" />
-            </div>
-          </div>
-        )}
+        {!posts && <LoadError />}
 
-        {status === "error" && <LoadError onRetry={retry} />}
-
-        {status === "ready" && !latest && (
+        {posts && !latest && (
           <div className="max-w-[52ch] rounded-3xl rounded-tl-[56px] bg-blush p-10">
             <h2 className="text-[1.5rem] leading-snug font-bold text-oxblood">
               {t("Chưa có bài viết nào", "No articles yet")}

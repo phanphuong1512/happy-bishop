@@ -25,6 +25,12 @@
   box-sizing: border-box;
 }
 
+/* 16px up to 1440px wide, then grows with the screen (19px at 1920) so the whole
+   layout scales up instead of shrinking into an island. Follows browser zoom. */
+html {
+  font-size: clamp(100%, 43.75% + 0.625vw, 125%);
+}
+
 html,
 body {
   width: 100%;
@@ -45,7 +51,11 @@ body {
   background: var(--hb-bg);
   color: var(--hb-deep-red);
   font-family: var(--font-lexend), sans-serif;
-  font-size: clamp(14px, 3vw, 16px);
+  font-size: 1rem;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 /* Improve mobile touch targets */
@@ -64,11 +74,47 @@ img {
   height: auto;
 }
 
-/* ---------- Shared by every page except the homepage ---------- */
+/* ---------- Shared scale: one size per role, on every page ---------- */
+
+@utility t-display {
+  font-size: clamp(2.75rem, 6.6vw, 5.5rem);
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+@utility t-h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.15;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+@utility t-h3 {
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+@utility t-lead {
+  font-family: var(--font-source-serif-4), serif;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.55;
+}
+
+@utility section-y {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* Full-width colour band with the club's large top-left curve */
+@utility band {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  border-top-left-radius: clamp(4.5rem, 11vw, 10rem);
+}
 
 @utility wrap {
   width: calc(100% - 2.5rem);
-  max-width: 1240px;
+  max-width: 77.5rem;
   margin-inline: auto;
 }
 
@@ -193,6 +239,38 @@ img {
 .field:focus {
   border-color: var(--color-oxblood);
   outline: 3px solid rgba(247, 129, 129, 0.45);
+}
+
+/* The hero art keeps its proportions and scales as one piece to fit the screen,
+   short laptop screens included. */
+@media (min-width: 900px) {
+  .page-hero {
+    --k: 0.72;
+    min-height: calc(540px * var(--k));
+  }
+
+  .page-hero-art {
+    scale: var(--k);
+    transform-origin: 50% 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page-hero {
+    --k: 0.92;
+  }
+}
+
+@media (min-width: 1200px) and (max-height: 800px) {
+  .page-hero {
+    --k: 0.8;
+  }
+}
+
+@media (min-width: 1800px) and (min-height: 900px) {
+  .page-hero {
+    --k: 1.12;
+  }
 }
 
 /* Hero: a board in perspective with one piece standing on it. */

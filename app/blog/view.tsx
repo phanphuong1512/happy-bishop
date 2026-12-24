@@ -5,6 +5,13 @@ import { PageHero, SitePage } from "@/components/site/page";
 import { links, useT } from "@/components/site/shared";
 import { Cover, LoadError, PostCard, useBlogPosts } from "./parts";
 
+/** Column counts that never leave a single card alone on the last row. */
+const olderColumns: Record<number, string> = {
+  2: "",
+  4: "min-[1000px]:grid-cols-4 min-[1000px]:gap-x-7",
+  8: "min-[1000px]:grid-cols-4 min-[1000px]:gap-x-7",
+};
+
 export function BlogView() {
   const t = useT();
   const { posts, status, retry } = useBlogPosts();
@@ -60,7 +67,7 @@ export function BlogView() {
             />
             <div>
               <p className="font-medium">{latest.date}</p>
-              <h2 className="mt-3 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.2] font-bold text-balance text-oxblood">
+              <h2 className="mt-3 t-h3 text-oxblood">
                 <Link
                   href={`/blog/${latest.slug}`}
                   className="decoration-coral decoration-3 underline-offset-6 group-hover:underline after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-8 focus-visible:after:outline-ruby"
@@ -75,12 +82,12 @@ export function BlogView() {
       </div>
 
       {older.length > 0 && (
-        <section className="rounded-tl-[72px] bg-rose py-16 min-[900px]:rounded-tl-[160px] min-[900px]:py-24">
+        <section className="band bg-rose">
           <div className="wrap">
-            <h2 className="text-[clamp(2.25rem,5vw,4rem)] leading-[1.1] font-bold text-wine">
+            <h2 className="t-h2 text-wine">
               {t("Bài trước đó", "Earlier stories")}
             </h2>
-            <div className={`mt-12 grid gap-x-10 gap-y-16 min-[620px]:grid-cols-2 ${older.length === 2 || older.length === 4 ? "" : "min-[1000px]:grid-cols-3"}`}>
+            <div className={`mt-12 grid gap-x-10 gap-y-16 min-[620px]:grid-cols-2 ${olderColumns[older.length] ?? "min-[1000px]:grid-cols-3"}`}>
               {older.map((post) => (
                 <PostCard key={post.id} post={post} />
               ))}

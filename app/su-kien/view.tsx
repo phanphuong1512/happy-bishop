@@ -11,7 +11,7 @@ export function EventsView({ events, today }: { events: EventItem[] | null; toda
   const meetup = useNextMeetup();
   const tournaments = events?.filter(({ type }) => type === "tournament");
   const workshops = events?.filter(({ type }) => type === "workshop");
-  const h2 = "text-[clamp(2.25rem,5vw,4rem)] leading-[1.1] font-bold text-oxblood";
+  const h2 = "t-h2 text-oxblood";
 
   return (
     <SitePage>
@@ -65,7 +65,7 @@ export function EventsView({ events, today }: { events: EventItem[] | null; toda
         </div>
       </section>
 
-      <section className="wrap py-20 min-[900px]:py-28">
+      <section className="wrap section-y">
         <div className="grid items-end gap-x-16 gap-y-4 min-[900px]:grid-cols-[auto_1fr]">
           <h2 className={h2}>{t("Giải đấu", "Tournaments")}</h2>
           <p className="max-w-[62ch] font-read text-[1.125rem] leading-relaxed italic">
@@ -110,10 +110,10 @@ export function EventsView({ events, today }: { events: EventItem[] | null; toda
         </Link>
       </section>
 
-      <section className="rounded-tl-[72px] bg-rose py-16 min-[900px]:rounded-tl-[160px] min-[900px]:py-24">
+      <section className="band bg-rose">
         <div className="wrap grid gap-12 min-[900px]:grid-cols-[1fr_1.15fr] min-[900px]:gap-20">
           <div>
-            <h2 className="text-[clamp(2.25rem,5vw,4rem)] leading-[1.1] font-bold text-wine">Workshop</h2>
+            <h2 className="t-h2 text-wine">Workshop</h2>
             <p className="mt-5 max-w-[52ch] font-read text-[1.125rem] leading-relaxed">
               {t(
                 "Các buổi chia sẻ và workshop nhỏ về cờ vua và cách tổ chức giải đấu, dành cho những người muốn tìm hiểu sâu hơn về hoạt động trong cộng đồng.",

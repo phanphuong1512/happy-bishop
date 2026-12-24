@@ -89,9 +89,9 @@ export function PostView({ slug }: { slug: string }) {
       </div>
 
       {others.length > 0 && (
-        <section className="rounded-tl-[72px] bg-rose py-16 min-[900px]:rounded-tl-[160px] min-[900px]:py-24">
+        <section className="band bg-rose">
           <div className="wrap">
-            <h2 className="text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.1] font-bold text-wine">
+            <h2 className="t-h2 text-wine">
               {t("Đọc tiếp", "Keep reading")}
             </h2>
             <div className="mt-12 grid gap-x-10 gap-y-16 min-[620px]:grid-cols-2 min-[1000px]:grid-cols-3">
@@ -112,7 +112,7 @@ function Article({ post }: { post: BlogPost }) {
 
   return (
     <article className="mt-6">
-      <h1 className="max-w-[22ch] text-[clamp(2rem,5.2vw,4.25rem)] leading-[1.15] font-bold text-balance text-oxblood">
+      <h1 className="max-w-[26ch] text-[clamp(2rem,4.6vw,3.75rem)] leading-[1.15] font-bold text-balance text-oxblood">
         {post.title}
       </h1>
       <p className="mt-6 font-medium">{post.date}</p>
@@ -121,7 +121,7 @@ function Article({ post }: { post: BlogPost }) {
         src={post.coverImage}
         priority
         sizes="(max-width: 1240px) 100vw, 1240px"
-        className="mt-10 aspect-[16/10] rounded-3xl rounded-tl-[72px] min-[900px]:aspect-[2/1] min-[900px]:rounded-tl-[160px]"
+        className="mt-10 aspect-[16/10] rounded-3xl rounded-tl-[72px] min-[900px]:aspect-[21/9] min-[900px]:rounded-tl-[160px]"
       />
 
       <div className="mx-auto mt-12 max-w-[66ch] space-y-6 font-read text-[1.1875rem] leading-[1.75] min-[900px]:mt-16 [&>p:first-child]:text-[1.4375rem] [&>p:first-child]:leading-[1.6] [&>p:first-child]:text-oxblood">

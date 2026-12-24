@@ -71,10 +71,10 @@ export function ContactView() {
         </a>
       </PageHero>
 
-      <section className="on-dark rounded-tl-[72px] bg-oxblood text-cream min-[900px]:rounded-tl-[160px]">
-        <div className="wrap grid gap-12 py-16 min-[900px]:grid-cols-[1.1fr_1fr] min-[900px]:gap-20 min-[900px]:py-28">
+      <section className="on-dark band bg-oxblood text-cream">
+        <div className="wrap grid gap-12 min-[900px]:grid-cols-[1.1fr_1fr] min-[900px]:gap-20">
           <div>
-            <h2 className="text-[clamp(2.25rem,5vw,4rem)] leading-[1.12] font-bold text-balance">
+            <h2 className="t-h2">
               {t("Ghé chơi vào thứ Tư", "Drop in on a Wednesday")}
             </h2>
             <p className="mt-6 max-w-[48ch] font-read text-[1.1875rem] leading-[1.65]">
@@ -122,8 +122,8 @@ export function ContactView() {
         </div>
       </section>
 
-      <section className="wrap py-16 min-[900px]:py-28">
-        <h2 className="text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.15] font-bold text-oxblood">
+      <section className="wrap section-y">
+        <h2 className="t-h2 text-oxblood">
           {t("Viết cho đội ngũ sáng lập", "Write to the founders")}
         </h2>
         <div className="mt-12 grid gap-12 min-[900px]:grid-cols-2 min-[900px]:gap-20">

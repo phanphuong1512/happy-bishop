@@ -85,13 +85,13 @@ export function TournamentsView({ events, today }: { events: EventItem[] | null;
         <div className="space-y-24 min-[900px]:space-y-36">
           {tournaments.map((event) => (
             <article key={event.id} id={event.slug} className="scroll-mt-8">
-              <EventDate date={event.date} className="text-[clamp(3rem,7vw,5rem)] text-ruby" />
+              <EventDate date={event.date} className="text-[clamp(2.75rem,5vw,4rem)] text-ruby" />
               {event.date >= today && (
                 <div className="mt-6 -mb-3">
                   <Upcoming />
                 </div>
               )}
-              <h2 className="mt-6 max-w-[24ch] text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.2] font-bold text-balance text-oxblood">
+              <h2 className="mt-6 max-w-[24ch] t-h3 text-oxblood">
                 {event.title}
               </h2>
               <div className="mt-8">

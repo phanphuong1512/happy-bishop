@@ -38,13 +38,13 @@ export function WorkshopsView({ events, today }: { events: EventItem[] | null; t
           <article key={event.id} id={event.slug} className="scroll-mt-8">
             <div className="grid gap-x-16 gap-y-8 min-[1000px]:grid-cols-[1fr_1fr]">
               <div>
-                <EventDate date={event.date} className="text-[clamp(3rem,7vw,5rem)] text-ruby" />
+                <EventDate date={event.date} className="text-[clamp(2.75rem,5vw,4rem)] text-ruby" />
                 {event.date >= today && (
                   <div className="mt-6 -mb-3">
                     <Upcoming />
                   </div>
                 )}
-                <h2 className="mt-6 text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.2] font-bold text-balance text-oxblood">
+                <h2 className="mt-6 t-h3 text-oxblood">
                   {event.title}
                 </h2>
               </div>

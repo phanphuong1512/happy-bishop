@@ -13,7 +13,7 @@ const navItems: { href: string; vi: string; en: string; external?: boolean }[] =
   { href: "/gioi-thieu", vi: "Giới thiệu", en: "About" },
   { href: "/su-kien", vi: "Sự kiện", en: "Events" },
   { href: "/blog", vi: "Tin tức", en: "News" },
-  { href: links.learn, vi: "Học cờ", en: "Learn chess", external: true },
+  { href: links.learn, vi: "Học cờ", en: "Study chess", external: true },
   { href: "/#cong-dong", vi: "Cộng đồng", en: "Community" },
   { href: "/lien-he", vi: "Liên hệ", en: "Contact" },
 ];

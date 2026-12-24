@@ -32,7 +32,7 @@ const founders = [
 
 export function AboutView() {
   const t = useT();
-  const h2 = "text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.15] font-bold text-balance text-oxblood";
+  const h2 = "t-h2 text-oxblood";
   const body = "space-y-4 font-read text-[1.125rem] leading-[1.65]";
 
   return (
@@ -46,7 +46,7 @@ export function AboutView() {
         )}
       />
 
-      <section className="wrap grid items-center gap-12 py-16 min-[900px]:grid-cols-[1fr_1.05fr] min-[900px]:gap-20 min-[900px]:py-24">
+      <section className="wrap grid items-center gap-12 section-y min-[900px]:grid-cols-[1fr_1.05fr] min-[900px]:gap-20">
         <div className="grid grid-cols-[1.35fr_1fr] gap-3" aria-hidden="true">
           <div className="relative row-span-2 overflow-hidden rounded-2xl rounded-tl-[96px] bg-blush">
             <Image src={assets.photo(1)} alt="" fill className="object-cover" sizes="(max-width: 900px) 60vw, 340px" />
@@ -84,13 +84,13 @@ export function AboutView() {
         </div>
       </section>
 
-      <section className="on-dark rounded-tl-[72px] bg-oxblood py-16 text-cream min-[900px]:rounded-tl-[160px] min-[900px]:py-28">
+      <section className="on-dark band bg-oxblood text-cream">
         <div className="wrap">
           <TwoBishops />
         </div>
       </section>
 
-      <section className="wrap grid gap-14 py-16 min-[900px]:grid-cols-2 min-[900px]:gap-20 min-[900px]:py-28">
+      <section className="wrap grid gap-14 section-y min-[900px]:grid-cols-2 min-[900px]:gap-20">
         <div>
           <h2 className={h2}>{t("Sứ mệnh", "Our mission")}</h2>
           <div className={`mt-6 ${body}`}>
@@ -160,7 +160,7 @@ export function AboutView() {
                 />
               </div>
               <div className="bg-blush px-6 py-10 min-[900px]:p-14">
-                <h3 className="text-[clamp(1.75rem,3vw,2.375rem)] leading-tight font-bold text-oxblood">
+                <h3 className="t-h3 text-oxblood">
                   {founder.name}
                 </h3>
                 <p className="mt-2 font-medium">{t("Đồng sáng lập", "Co-founder")}</p>

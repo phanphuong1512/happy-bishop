@@ -81,7 +81,7 @@ export function PostCard({ post }: { post: BlogPost }) {
         sizes="(max-width: 680px) 100vw, 400px"
         className="aspect-[4/3] rounded-[24px]"
       />
-      <h3 className="mt-5 text-[1.375rem] leading-snug font-bold text-wine">
+      <h3 className="mt-5 text-[1.25rem] leading-snug font-bold text-wine">
         <Link
           href={`/blog/${post.slug}`}
           className="decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-[24px] focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-4 focus-visible:after:outline-wine"

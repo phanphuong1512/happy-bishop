@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { SiteHeader } from "@/components/site/header";
+import { SitePage } from "@/components/site/page";
 import { links } from "@/components/site/shared";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -26,6 +26,20 @@ const newsCard1Src = "https://assets.happybishops.com/hb-assets/1.webp";
 const newsCard2Src = "https://assets.happybishops.com/hb-assets/2.webp";
 const newsCard3Src = "https://assets.happybishops.com/hb-assets/3.webp";
 const newsArrowSrc = "/go_to_button_white.svg";
+
+const gallery = [galleryImg1, galleryImg2, galleryImg3, galleryImg4, galleryImg5, galleryImg6];
+
+const staircase = [
+  { src: galleryImg2, place: "left-[52.44%] top-0 h-[46.52%] w-[23.50%]" },
+  { src: galleryImg3, place: "left-[76.61%] top-0 h-[39.17%] w-[23.39%]" },
+  { src: galleryImg1, place: "left-[28.38%] top-[20.28%] h-[39.17%] w-[23.39%]" },
+  { src: galleryImg6, place: "left-[76.50%] top-[40.36%] h-[39.56%] w-[23.50%]" },
+  { src: galleryImg4, place: "left-0 top-[60.83%] h-[39.17%] w-[51.66%]" },
+  { src: galleryImg5, place: "left-[52.44%] top-[47.91%] h-[52.09%] w-[23.28%]" },
+];
+
+/** Wednesday is the only day with an event, so it gets the room to be read. */
+const weekColumns = "grid grid-cols-[1fr_1fr_2.7fr_1fr_1fr_1fr_1fr] min-[1000px]:grid-cols-[1fr_1fr_2.3fr_1fr_1fr_1fr_1fr]";
 
 const localizedText: Record<
   Language,
@@ -224,501 +238,280 @@ export default function HomePage() {
     { ...text.newsCards[1], imageSrc: newsCard2Src },
     { ...text.newsCards[2], imageSrc: newsCard3Src },
   ];
-  const mobileGallerySlides = [
-    galleryImg1,
-    galleryImg2,
-    galleryImg3,
-    galleryImg4,
-    galleryImg5,
-    galleryImg6,
-  ];
-
   useEffect(() => {
     const intervalId = window.setInterval(() => {
-      setMobileGalleryIndex((prev) => (prev + 1) % mobileGallerySlides.length);
+      setMobileGalleryIndex((prev) => (prev + 1) % gallery.length);
     }, 3000);
 
     return () => window.clearInterval(intervalId);
-  }, [mobileGalleryIndex, mobileGallerySlides.length]);
+  }, [mobileGalleryIndex]);
 
   return (
-    <main
-      className="relative mx-auto mt-[0.6rem] mb-0 min-h-screen w-[calc(100%-1.2rem)] max-w-[1320px] overflow-visible max-[680px]:w-[calc(100%-0.8rem)] max-[680px]:mt-[0.4rem]"
-      data-node-id="1:4"
-    >
-      <SiteHeader />
-
-      <section className="relative grid min-h-[760px] overflow-visible gap-3 min-[1081px]:grid-cols-[minmax(340px,1fr)_minmax(420px,1.25fr)] max-[1080px]:min-h-auto max-[680px]:gap-0">
-        <div className="relative z-20 max-w-[540px] pl-[0.35rem] pt-[2.75rem] max-[1080px]:max-w-full max-[1080px]:pl-[0.1rem] max-[1080px]:pt-[1.7rem] max-[680px]:pl-[0.2rem] max-[680px]:pt-[1.2rem]">
-          <p className="m-0 text-[48px] leading-none font-normal [font-family:var(--font-comfortaa)] tracking-[1em] lowercase text-[var(--hb-primary)] max-[1080px]:text-[36px] max-[1080px]:tracking-[0.86em] max-[680px]:text-[32px] max-[680px]:tracking-[0.68em]">
-            happy
-          </p>
-          <h1 className="relative -left-[3px] mt-[0.35rem] mb-12 whitespace-nowrap text-[96px] leading-none font-bold [font-family:var(--font-lexend)] tracking-[0.1em] text-[var(--hb-deep-red)] max-[1080px]:mb-8 max-[1080px]:text-[72px] max-[680px]:mb-[1.4rem] max-[680px]:text-[48px] max-[680px]:tracking-[0.08em]">
-            BISHOPS
-          </h1>
-
-          <h2 className="mb-[0.7rem] text-[24px] leading-[1.2] font-medium [font-family:var(--font-lexend)] text-[var(--hb-deep-red)] max-[680px]:text-[18px]">
-            {text.heroSubtitle}
-          </h2>
-          <p className="my-[0.7rem] max-w-[640px] text-[16px] leading-[1.25] [font-family:var(--font-source-serif-4)] font-normal italic text-[var(--hb-deep-red)] max-[680px]:text-[14px] max-[680px]:leading-[1.3]">
-            {text.heroDescription}
-          </p>
-        </div>
-
-        <div className="relative min-h-[940px] overflow-visible max-[1080px]:mt-[-1.5rem] max-[1080px]:min-h-[740px] max-[680px]:mt-[-4.5rem] max-[680px]:min-h-[470px] [&>span]:!overflow-visible">
-          <Image
-            src={heroBoardSrc}
-            alt={text.heroImageAlt}
-            fill
-            priority
-            className="!absolute !top-[-335px] !left-1/2 !right-auto !bottom-auto !w-[150%] !h-[150%] max-w-none -translate-x-1/2  object-contain object-center drop-shadow-[0_22px_26px_rgba(94,10,24,0.2)] min-[1081px]:!top-[-410px] min-[1081px]:scale-[1.66] max-[1080px]:!top-[-255px] max-[1080px]:!w-[145%] max-[1080px]:!h-[145%] max-[680px]:!top-[-238px] max-[680px]:!w-[173%] max-[680px]:!h-[173%]"
-            sizes="(max-width: 900px) 100vw, 62vw"
-          />
-        </div>
-      </section>
-
-      <section id="cong-dong" className="relative scroll-mt-[220px] max-[680px]:scroll-mt-[60px] mt-8 grid gap-8 min-[1081px]:grid-cols-[minmax(340px,1fr)_minmax(902px,1fr)] max-[1080px]:mt-6 max-[680px]:mt-4 max-[680px]:gap-2 max-[680px]:grid-cols-1">
-        <div className="relative -top-[200px] z-20 w-[560px] max-w-none pl-[0.35rem] max-[1080px]:w-full max-[1080px]:max-w-[640px] max-[680px]:-top-[44px] max-[680px]:w-full max-[680px]:pl-[0.2rem]">
-          <h3 className="text-[48px] leading-none font-medium [font-family:var(--font-lexend)] text-[var(--hb-deep-red)] max-[680px]:text-[32px]">
-            {text.communityTitle}
-          </h3>
-          <p className="mt-5 whitespace-pre-line text-[16px] leading-normal [font-family:var(--font-source-serif-4)] font-normal italic text-[#8E2B2B] max-[680px]:text-[14px] max-[680px]:leading-[1.4]">
-            {text.communityDescription}
-          </p>
-
-          <a
-            href={links.zalo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex h-[56px] min-w-[300px] items-center justify-center rounded-full border border-[#c86a6c] bg-linear-to-b from-[#b63d3f] via-[#a43638] to-[#8f2a2d] px-8 text-[24px] leading-none font-medium [font-family:var(--font-lexend)] text-[#fff6e3] shadow-[0_8px_0_#6f1f22,0_16px_22px_rgba(116,27,38,0.28)] transition-[transform,box-shadow,filter] duration-150 ease-out hover:brightness-105 active:translate-y-[4px] active:shadow-[0_4px_0_#6f1f22,0_8px_14px_rgba(116,27,38,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b63d3f]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fff8ec] max-[680px]:mt-5 max-[680px]:flex max-[680px]:h-[48px] max-[680px]:min-w-[200px] max-[680px]:w-fit max-[680px]:px-6 max-[680px]:text-[18px] max-[680px]:mx-auto"
-          >
-            {text.joinNowLabel}
-          </a>
-        </div>
-
-        <div className="relative z-20 w-full max-w-[902px] justify-self-center min-[1081px]:justify-self-end">
-          <div className="relative hidden aspect-[902/503] w-full min-[1081px]:block">
-            <div className="absolute left-[52.44%] top-0 h-[46.52%] w-[23.50%] overflow-hidden rounded-[10px]">
-              <Image
-                src={galleryImg2}
-                alt=""
-                fill
-                aria-hidden="true"
-                className="object-cover"
-                sizes="(max-width: 680px) 24vw, (max-width: 1080px) 22vw, 212px"
-              />
-            </div>
-
-            <div className="absolute left-[76.61%] top-0 h-[39.17%] w-[23.39%] overflow-hidden rounded-[10px]">
-              <Image
-                src={galleryImg3}
-                alt=""
-                fill
-                aria-hidden="true"
-                className="object-cover"
-                sizes="(max-width: 680px) 24vw, (max-width: 1080px) 22vw, 211px"
-              />
-            </div>
-
-            <div className="absolute left-[28.38%] top-[20.28%] h-[39.17%] w-[23.39%] overflow-hidden rounded-[10px]">
-              <Image
-                src={galleryImg1}
-                alt=""
-                fill
-                aria-hidden="true"
-                className="object-cover"
-                sizes="(max-width: 680px) 24vw, (max-width: 1080px) 22vw, 211px"
-              />
-            </div>
-
-            <div className="absolute left-[76.50%] top-[40.36%] h-[39.56%] w-[23.50%] overflow-hidden rounded-[10px]">
-              <Image
-                src={galleryImg6}
-                alt=""
-                fill
-                aria-hidden="true"
-                className="object-cover"
-                sizes="(max-width: 680px) 24vw, (max-width: 1080px) 22vw, 212px"
-              />
-            </div>
-
-            <div className="absolute left-0 top-[60.83%] h-[39.17%] w-[51.66%] overflow-hidden rounded-[10px]">
-              <Image
-                src={galleryImg4}
-                alt=""
-                fill
-                aria-hidden="true"
-                className="object-cover"
-                sizes="(max-width: 680px) 52vw, (max-width: 1080px) 48vw, 466px"
-              />
-            </div>
-
-            <div className="absolute left-[52.44%] top-[47.91%] h-[52.09%] w-[23.28%] overflow-hidden rounded-[10px]">
-              <Image
-                src={galleryImg5}
-                alt=""
-                fill
-                aria-hidden="true"
-                className="object-cover"
-                sizes="(max-width: 680px) 23vw, (max-width: 1080px) 21vw, 210px"
-              />
-            </div>
-
-            <Link
-              href="/su-kien"
-              aria-label="Xem thêm"
-              className="absolute right-[4.2%] bottom-[2.4%] z-20 block h-auto w-[10.1%] transition-all duration-200 ease-out hover:scale-110 hover:brightness-110 active:scale-95 active:translate-y-[2px] max-[680px]:right-[3%] max-[680px]:bottom-[2%] max-[680px]:w-[11.4%]"
-            >
-              <Image
-                src={viewMoreIconSrc}
-                alt="Xem thêm"
-                width={152}
-                height={56}
-                className="h-auto w-full"
-              />
-            </Link>
+    <SitePage>
+      {/* --w is the content width; the art is placed in fractions of it. */}
+      <div className="overflow-x-clip [--w:min(100vw-2.5rem,77.5rem)]">
+        <section className="wrap relative min-[1000px]:min-h-[calc(var(--w)*0.56)]">
+          <div className="relative z-10 pt-6 min-[1000px]:max-w-[calc(var(--w)*0.4)] min-[1000px]:pt-10">
+            <p className="font-round text-[clamp(2rem,3.4vw,3rem)] leading-none tracking-[0.8em] text-coral lowercase">
+              happy
+            </p>
+            <h1 className="mt-2 -ml-[0.03em] text-[clamp(3.25rem,7vw,6rem)] leading-none font-bold tracking-[0.1em] whitespace-nowrap text-oxblood max-[400px]:tracking-[0.06em]">
+              BISHOPS
+            </h1>
+            <h2 className="mt-[clamp(1.25rem,3vw,2.5rem)] text-[clamp(1.25rem,1.75vw,1.5rem)] leading-[1.25] font-medium text-balance text-oxblood">
+              {text.heroSubtitle}
+            </h2>
+            <p className="t-lead mt-3 max-w-[58ch] text-oxblood italic min-[1000px]:max-w-[25em] min-[1000px]:max-[1199px]:max-w-[calc(var(--w)*0.33)]">
+              {text.heroDescription}
+            </p>
           </div>
 
+          <div className="pointer-events-none relative z-0 mt-[calc(var(--w)*-0.05)] h-[calc(var(--w)*0.84)] min-[1000px]:absolute min-[1000px]:inset-0 min-[1000px]:mt-0 min-[1000px]:h-auto">
+            <Image
+              src={heroBoardSrc}
+              alt={text.heroImageAlt}
+              width={2502}
+              height={2382}
+              priority
+              className="absolute top-[calc(var(--w)*-0.243)] left-[-8%] w-[126%] max-w-none! drop-shadow-[0_22px_26px_rgba(94,10,24,0.2)] min-[1000px]:top-[calc(var(--w)*-0.174-2.6rem)] min-[1000px]:left-[27%] min-[1000px]:w-[90%]"
+              sizes="(max-width: 999px) 126vw, 1200px"
+            />
+            <Image
+              src={floatingPawnSrc}
+              alt=""
+              width={248}
+              height={263}
+              className="absolute bottom-[4%] left-[29%] w-[9%] drop-shadow-[0_12px_16px_rgba(94,10,24,0.18)] max-[999px]:hidden"
+            />
+          </div>
+        </section>
+
+        {/* From 1000px the text sits in the empty corner of the photo staircase:
+            its bottom padding equals the height of the wide photo below it. */}
+        <section id="cong-dong" className="wrap relative grid scroll-mt-8 gap-8 max-[999px]:pt-4 min-[1000px]:mt-2">
+          <div className="min-[1000px]:col-start-1 min-[1000px]:row-start-1 min-[1000px]:max-w-[calc(var(--w)*0.46)] min-[1000px]:pb-[calc(var(--w)*0.15+2.5rem)]">
+            <h2 className="t-h2 font-medium! text-oxblood">{text.communityTitle}</h2>
+            <p className="mt-5 max-w-[66ch] font-read text-[1.125rem] leading-[1.6] whitespace-pre-line text-oxblood italic">
+              {text.communityDescription}
+            </p>
+            <a
+              href={links.zalo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn focus-ring mt-7 min-h-[56px]! px-12! text-[1.375rem]!"
+            >
+              {text.joinNowLabel}
+            </a>
+          </div>
+
+          <div className="relative w-[68%] self-end justify-self-end max-[999px]:hidden min-[1000px]:col-start-1 min-[1000px]:row-start-1">
+            <div className="relative aspect-[902/503]">
+              {staircase.map(({ src, place }) => (
+                <div key={src} className={`absolute overflow-hidden rounded-[10px] ${place}`}>
+                  <Image src={src} alt="" fill className="object-cover" sizes="(min-width: 1800px) 520px, 440px" />
+                </div>
+              ))}
+              <Link
+                href="/su-kien"
+                aria-label={activeLanguage === "VIE" ? "Xem các sự kiện" : "See the events"}
+                className="focus-ring absolute right-[4.2%] bottom-[3%] block w-[10.5%] rounded-lg transition-transform duration-200 ease-out hover:translate-x-1.5"
+              >
+                <Image src={viewMoreIconSrc} alt="" width={152} height={56} className="w-full" />
+              </Link>
+            </div>
+          </div>
+          <Image
+            src={floatingBishopSrc}
+            alt=""
+            width={574}
+            height={578}
+            className="pointer-events-none absolute bottom-[-1.5rem] left-[4%] w-[17%] drop-shadow-[0_16px_22px_rgba(94,10,24,0.22)] max-[999px]:hidden"
+          />
+
           <div
-            className="relative mt-4 overflow-hidden rounded-2xl min-[1081px]:hidden max-[680px]:mt-1"
+            className="relative overflow-hidden rounded-2xl min-[1000px]:hidden"
             onTouchStart={(event) => {
               touchStartX.current = event.touches[0]?.clientX ?? null;
             }}
             onTouchEnd={(event) => {
-              if (touchStartX.current === null) {
-                return;
-              }
-
-              const touchEndX =
-                event.changedTouches[0]?.clientX ?? touchStartX.current;
-              const deltaX = touchEndX - touchStartX.current;
-              const swipeThreshold = 40;
-
-              if (deltaX <= -swipeThreshold) {
-                setMobileGalleryIndex(
-                  (prev) => (prev + 1) % mobileGallerySlides.length,
-                );
-              } else if (deltaX >= swipeThreshold) {
-                setMobileGalleryIndex(
-                  (prev) =>
-                    (prev - 1 + mobileGallerySlides.length) %
-                    mobileGallerySlides.length,
-                );
-              }
-
+              if (touchStartX.current === null) return;
+              const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
+              const delta = endX - touchStartX.current;
+              const count = gallery.length;
+              if (delta <= -40) setMobileGalleryIndex((prev) => (prev + 1) % count);
+              else if (delta >= 40) setMobileGalleryIndex((prev) => (prev - 1 + count) % count);
               touchStartX.current = null;
             }}
           >
-            <div className="relative aspect-[4/3] w-full">
-              {mobileGallerySlides.map((slideSrc, index) => (
+            <div className="relative aspect-[4/3] min-[700px]:aspect-[2/1]">
+              {gallery.map((src, index) => (
                 <Image
-                  key={`mobile-gallery-${index}`}
-                  src={slideSrc}
+                  key={src}
+                  src={src}
                   alt=""
                   fill
-                  aria-hidden="true"
                   className={`object-cover transition-opacity duration-500 ${
-                    mobileGalleryIndex === index
-                      ? "opacity-100"
-                      : "pointer-events-none opacity-0"
+                    mobileGalleryIndex === index ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
-                  sizes="(max-width: 1080px) 100vw, 0px"
+                  sizes="(max-width: 999px) 100vw, 0px"
                 />
               ))}
             </div>
-
             <div className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-[#1f1f1f]/40 px-2.5 py-1.5">
-              {mobileGallerySlides.map((_, index) => (
+              {gallery.map((src, index) => (
                 <span
-                  key={`mobile-gallery-dot-${index}`}
+                  key={src}
                   className={`block h-1.5 rounded-full transition-all duration-300 ${
-                    mobileGalleryIndex === index
-                      ? "w-5 bg-white"
-                      : "w-1.5 bg-white/60"
+                    mobileGalleryIndex === index ? "w-5 bg-white" : "w-1.5 bg-white/60"
                   }`}
                   aria-hidden="true"
                 />
               ))}
             </div>
           </div>
-        </div>
+        </section>
 
-        <Image
-          src={floatingPawnSrc}
-          alt=""
-          width={130}
-          height={130}
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[30%] top-[-90%] z-10 h-auto w21 opacity-95 drop-shadow-[0_12px_16px_rgba(94,10,24,0.18)] max-[1080px]:left-[52%] max-[1080px]:top-[4%] max-[1080px]:w-[72px] max-[680px]:hidden"
-        />
-        <Image
-          src={floatingBishopSrc}
-          alt=""
-          width={240}
-          height={240}
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[-8%] top-[80%] z-10 h-auto opacity-95 drop-shadow-[0_16px_22px_rgba(94,10,24,0.22)] max-[1080px]:w-[110px] max-[680px]:hidden"
-        />
-      </section>
+        <section className="wrap pt-[clamp(2.5rem,4vw,3.5rem)]" aria-label={text.scheduleSectionAriaLabel}>
+          <div className="border-t border-wine/45 pt-5">
+            <p className="t-lead ml-auto max-w-[62ch] text-balance text-wine italic min-[700px]:text-right">
+              {text.sectionCaption}
+            </p>
+          </div>
 
-      <section className="mt-10">
-        <div className="h-px w-full bg-[rgba(88,10,10,0.45)]" />
-        <p className="mt-4 text-right whitespace-pre-line text-[20px] leading-[1.2] [font-family:var(--font-source-serif-4)] italic text-[#580a0a] max-[1080px]:text-[16px] max-[680px]:text-[13px] max-[680px]:leading-[1.3]">
-          {text.sectionCaption}
-        </p>
-      </section>
-
-      <section
-        className="mt-10 max-[1080px]:mt-10 max-[680px]:mt-8"
-        aria-label={text.scheduleSectionAriaLabel}
-      >
-        <div className="relative overflow-x-auto scroll-smooth max-[680px]:hidden">
-          <div className="relative min-w-[996px] rounded-2xl">
-            <div
-              className="pointer-events-none absolute inset-0 rounded-2xl bg-[#f78181] opacity-5"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute top-[121px] right-0 bottom-0 left-0 rounded-2xl bg-[#f78181] opacity-10"
-              aria-hidden="true"
-            />
-
-            <div className="relative z-10 px-5 pt-4 pb-0 max-[680px]:px-3 max-[680px]:pt-3">
-              <h3 className="text-[37px] leading-none font-bold [font-family:var(--font-lexend)] text-[#ad4257] max-[680px]:text-[28px]">
-                {scheduleMonthLabel}
-              </h3>
-
-              <div className="mt-6 mb-2 grid grid-cols-7 text-center text-[31px] leading-none font-bold [font-family:var(--font-lexend)] text-[#ad4257] max-[680px]:text-[18px] max-[680px]:mt-4 max-[680px]:mb-1">
-                {text.weekdayLabels.map((label) => (
-                  <span key={label}>{label}</span>
-                ))}
-              </div>
+          <div className="mt-8 rounded-2xl bg-coral/5 max-[699px]:hidden">
+            <h2 className="t-h3 px-5 pt-5 text-ruby">{scheduleMonthLabel}</h2>
+            <div className={`mt-5 pb-3 text-center text-[1.375rem] leading-none font-bold text-ruby ${weekColumns}`}>
+              {text.weekdayLabels.map((label) => (
+                <span key={label}>{label}</span>
+              ))}
             </div>
-
-            <div className="relative z-10 grid grid-cols-7 overflow-hidden rounded-2xl border border-[#8e2b2b80]">
+            <div className={`overflow-hidden rounded-2xl border border-oxblood/50 bg-coral/15 ${weekColumns}`}>
               {calendarCells.map((cell, index) => {
-                const event =
-                  cell.dayOfWeek === 3
-                    ? scheduleTemplates.wednesday
-                    : undefined;
-                const isEventDay = Boolean(event);
-
+                const event = cell.dayOfWeek === 3 ? scheduleTemplates.wednesday : undefined;
                 return (
                   <div
                     key={cell.id}
-                    className={`relative min-h-[92px] border-t border-r border-[#8e2b2b80] px-[8px] pt-[6px] pb-[6px] ${
-                      index < 7 ? "border-t-0" : ""
-                    } ${index % 7 === 6 ? "border-r-0" : ""} ${
-                      isEventDay
-                        ? "-m-px z-10 rounded-[12px] border-3 border-[#ad4257] bg-[#fff6e3]/60 shadow-xs"
-                        : ""
-                    }`}
-                    aria-label={
-                      cell.day
-                        ? `${text.scheduleDayAriaPrefix} ${cell.day}`
-                        : ""
-                    }
+                    className={`min-h-[5.75rem] border-oxblood/50 p-2.5 ${index < 7 ? "" : "border-t"} ${
+                      index % 7 === 6 ? "" : "border-r"
+                    } ${event ? "z-10 -m-px rounded-xl border-3! border-ruby! bg-cream/75" : ""}`}
+                    aria-label={cell.day ? `${text.scheduleDayAriaPrefix} ${cell.day}` : undefined}
                   >
-                    {cell.day && (
-                      <p className="text-[14.5px] leading-none font-bold [font-family:var(--font-lexend)] text-[#ad4257]">
-                        {cell.day}
-                      </p>
-                    )}
-
-                    {event && (
-                      <div className="mt-[6px] space-y-[4px] text-[#580a0a]">
-                        <div className="flex items-center gap-[5px]">
-                          <Image
-                            src={scheduleCalendarIconSrc}
-                            alt=""
-                            width={16}
-                            height={14}
-                            aria-hidden="true"
-                            className="w-[16px] h-auto object-contain shrink-0"
-                          />
-                          <p className="text-[14px] leading-[1.1] font-bold [font-family:var(--font-source-serif-4)] text-[#8e2b2b]">
+                    {event ? (
+                      <div className="flex gap-3.5 text-oxblood min-[1000px]:gap-5">
+                        <p className="min-w-[1.3em] text-[1.75rem] leading-none font-bold text-ruby tabular-nums">
+                          {cell.day}
+                        </p>
+                        <div className="font-read">
+                          <p className="flex items-center gap-2 text-[1.0625rem] leading-tight font-bold">
+                            <Image src={scheduleCalendarIconSrc} alt="" width={16} height={14} className="w-4 shrink-0" />
                             {event.time}
                           </p>
-                        </div>
-
-                        <div className="flex items-start gap-[5px]">
-                          <Image
-                            src={schedulePinIconSrc}
-                            alt=""
-                            width={16}
-                            height={14}
-                            aria-hidden="true"
-                            className="mt-[2px] w-[15px] h-auto object-contain shrink-0"
-                          />
-                          <div>
-                            <p className="text-[12px] leading-[1.15] font-semibold [font-family:var(--font-source-serif-4)] italic text-[#8e2b2b]">
+                          <p className="mt-1.5 flex items-start gap-2 text-[1rem] leading-tight font-semibold italic">
+                            <Image src={schedulePinIconSrc} alt="" width={16} height={14} className="mt-0.5 w-4 shrink-0" />
+                            <span>
                               {event.place}
-                            </p>
-                            <p className="text-[10px] leading-[1.2] [font-family:var(--font-source-serif-4)] italic text-[#580a0a]/85 mt-[0.5px]">
-                              {event.address}
-                            </p>
-                          </div>
+                              <span className="mt-0.5 block text-[0.875rem] leading-snug font-normal text-wine">
+                                {event.address}
+                              </span>
+                            </span>
+                          </p>
                         </div>
                       </div>
+                    ) : (
+                      cell.day && <p className="text-[1rem] leading-none font-bold text-ruby">{cell.day}</p>
                     )}
                   </div>
                 );
               })}
             </div>
           </div>
-        </div>
 
-        <div className="hidden rounded-2xl border border-[#8e2b2b4d] bg-[#f781810d] p-3 max-[680px]:block">
-          <h3 className="text-[28px] leading-none font-bold [font-family:var(--font-lexend)] text-[#ad4257]">
-            {scheduleMonthLabel}
-          </h3>
-
-          <div className="mt-3 grid grid-cols-7 text-center text-[12px] leading-none font-bold [font-family:var(--font-lexend)] text-[#ad4257]">
-            {text.weekdayLabels.map((label) => (
-              <span key={`mobile-weekday-${label}`}>{label}</span>
-            ))}
-          </div>
-
-          <div className="mt-2 grid grid-cols-7 gap-1">
-            {calendarCells.map((cell) => {
-              const isEventDay = cell.dayOfWeek === 3;
-
-              return (
+          <div className="mt-8 rounded-2xl border border-oxblood/30 bg-coral/5 p-4 min-[700px]:hidden">
+            <h2 className="t-h3 text-ruby">{scheduleMonthLabel}</h2>
+            <div className="mt-4 grid grid-cols-7 text-center text-[0.9375rem] leading-none font-bold text-ruby">
+              {text.weekdayLabels.map((label) => (
+                <span key={label}>{label}</span>
+              ))}
+            </div>
+            <div className="mt-2.5 grid grid-cols-7 gap-1">
+              {calendarCells.map((cell) => (
                 <div
-                  key={`mobile-${cell.id}`}
-                  className={`flex h-9 items-center justify-center rounded-md border border-[#8e2b2b40] text-[11px] font-bold [font-family:var(--font-lexend)] ${
+                  key={cell.id}
+                  className={`flex h-11 items-center justify-center rounded-lg border text-[1rem] font-bold ${
                     cell.day === null
-                      ? "border-transparent text-transparent"
-                      : isEventDay
-                        ? "bg-[#ad4257] text-[#fff6e3]"
-                        : "bg-[#fff6e3] text-[#8e2b2b]"
+                      ? "border-transparent"
+                      : cell.dayOfWeek === 3
+                        ? "border-ruby bg-ruby text-cream"
+                        : "border-oxblood/25 bg-cream text-oxblood"
                   }`}
-                  aria-label={
-                    cell.day ? `${text.scheduleDayAriaPrefix} ${cell.day}` : ""
-                  }
+                  aria-label={cell.day ? `${text.scheduleDayAriaPrefix} ${cell.day}` : undefined}
                 >
-                  {cell.day ?? ""}
+                  {cell.day}
                 </div>
-              );
-            })}
-          </div>
-          <div className="mt-4 space-y-2">
-            <article className="rounded-xl border border-[#8e2b2b40] bg-[#fff6e3] p-2.5 text-[#580a0a]">
-              <p className="text-[11px] font-bold [font-family:var(--font-lexend)] text-[#ad4257]">
-                {activeLanguage === "VIE" ? "Thứ 4" : "Wednesday"}:{" "}
-                {wednesdayDays.join(", ")}
+              ))}
+            </div>
+            <div className="mt-4 rounded-xl border border-oxblood/25 bg-cream p-4 font-read text-[1.0625rem] leading-snug text-wine">
+              <p className="font-display font-bold text-ruby">
+                {activeLanguage === "VIE" ? "Thứ Tư" : "Wednesday"}: {wednesdayDays.join(", ")}
               </p>
-              <p className="mt-1 text-[11px] leading-[1.2] font-semibold [font-family:var(--font-source-serif-4)]">
-                {scheduleTemplates.wednesday.time}
-              </p>
-              <p className="text-[10px] leading-[1.2] [font-family:var(--font-source-serif-4)] italic">
+              <p className="mt-1.5 font-bold">{scheduleTemplates.wednesday.time}</p>
+              <p className="mt-1.5 italic">
                 {scheduleTemplates.wednesday.place}
-              </p>
-              <p className="text-[9px] leading-[1.2] [font-family:var(--font-source-serif-4)] italic">
+                <br />
                 {scheduleTemplates.wednesday.address}
               </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="relative mt-16"
-        aria-label={text.newsSectionAriaLabel}
-      >
-        <div className="mx-[56px] h-px bg-[rgba(88,10,10,0.55)] max-[1080px]:mx-0" />
-        <h3 className="mt-[14px] ml-[52px] text-[96px] leading-none font-bold tracking-[0.1em] [font-family:var(--font-lexend)] text-[#8e2b2b] max-[1080px]:ml-0 max-[1080px]:text-[68px] max-[680px]:ml-6 max-[680px]:text-[42px] max-[680px]:tracking-[0.08em]">
-          {text.newsTitle}
-        </h3>
-
-        <Image
-          src={newsRookSrc}
-          alt=""
-          width={180}
-          height={300}
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[-60px] right-[-90px] z-20 hidden h-auto drop-shadow-[0_14px_20px_rgba(94,10,24,0.2)] min-[1081px]:block"
-        />
-
-        <div className="relative left-1/2 mt-8 w-screen -translate-x-1/2 overflow-x-clip">
-          <div className="relative w-full overflow-hidden rounded-tl-[160px] bg-[#eb979b] px-[50px] pt-[58px] pb-[66px] min-[1081px]:min-h-[760px] max-[1080px]:rounded-tl-[80px] max-[1080px]:px-6 max-[1080px]:pt-10 max-[1080px]:pb-10 max-[680px]:rounded-tl-[40px] max-[680px]:px-4 max-[680px]:pt-6 max-[680px]:pb-6">
-            <div className="relative hidden h-[530px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[1280px]:block">
-              {newsCards.map((card, index) => {
-                const leftClass =
-                  index === 0
-                    ? "left-0"
-                    : index === 1
-                      ? "left-[456px]"
-                      : "left-[911px]";
-
-                return (
-                  <Link
-                    key={`${card.title}-${index}`}
-                    href={card.slug}
-                    className={`absolute top-0 w-[376px] translate-x-[24px] translate-y-[24px] ${leftClass} group cursor-pointer`}
-                  >
-                    <article>
-                      <div className="relative h-[373px] w-[376px] overflow-hidden rounded-[24px]">
-                        <Image
-                          src={card.imageSrc}
-                          alt={card.title}
-                          fill
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
-                          sizes="376px"
-                        />
-                      </div>
-                      <h4 className="mt-[11px] text-[22px] leading-snug font-bold [font-family:var(--font-lexend)] text-[#580a0a] group-hover:text-[#f78181] transition-colors">
-                        {card.title}
-                      </h4>
-                      <p className="mt-[9px] w-[374px] text-[15.5px] leading-[1.25] font-light [font-family:var(--font-lexend)] text-[#580a0a] line-clamp-3">
-                        {card.summary}
-                      </p>
-                    </article>
-                  </Link>
-                );
-              })}
-
-              <Link
-                href="/blog"
-                aria-label="Xem thêm tin tức"
-                className="absolute top-[184px] right-[8px] z-20 block h-[84px] w-[58px] transition-all duration-200 ease-out hover:scale-110 hover:translate-x-1 hover:brightness-110 active:scale-95 active:translate-y-[2px]"
-              >
-                <Image
-                  src={newsArrowSrc}
-                  alt="Xem thêm tin tức"
-                  width={58}
-                  height={84}
-                  className="h-full w-full"
-                />
-              </Link>
             </div>
+          </div>
+        </section>
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 min-[1280px]:hidden">
-              {newsCards.map((card, index) => (
-                <Link key={`${card.title}-${index}`} href={card.slug} className="group">
-                  <article className="relative z-10">
-                    <div className="relative h-[312px] w-full overflow-hidden rounded-[20px]">
+        <section className="pt-[clamp(3.5rem,6vw,5rem)]" aria-label={text.newsSectionAriaLabel}>
+          <div className="wrap relative">
+            <h2 className="border-t border-wine/55 pt-5 pb-6 text-[clamp(2.75rem,6.6vw,5.5rem)] leading-none font-bold tracking-[0.1em] text-oxblood">
+              {text.newsTitle}
+            </h2>
+            <Image
+              src={newsRookSrc}
+              alt=""
+              width={223}
+              height={327}
+              className="pointer-events-none absolute right-0 bottom-[-3.5rem] z-10 w-[clamp(5.5rem,13vw,10.5rem)] drop-shadow-[0_14px_20px_rgba(94,10,24,0.2)]"
+            />
+          </div>
+
+          <div className="band bg-rose">
+            <div className="wrap grid gap-x-8 gap-y-12 min-[700px]:grid-cols-3 min-[700px]:gap-x-6 min-[1100px]:gap-x-10">
+              {newsCards.map((card) => (
+                <Link key={card.slug} href={card.slug} className="focus-ring group rounded-3xl">
+                  <article>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-3xl min-[700px]:aspect-square">
                       <Image
                         src={card.imageSrc}
-                        alt={card.title}
+                        alt=""
                         fill
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        sizes="(max-width: 1080px) 100vw, 50vw"
+                        sizes="(max-width: 699px) 100vw, 480px"
                       />
                     </div>
-                    <h4 className="mt-2 text-[20px] leading-snug font-bold [font-family:var(--font-lexend)] text-[#580a0a] group-hover:text-[#f78181] transition-colors max-[680px]:text-[16px]">
+                    <h3 className="mt-4 text-[1.25rem] leading-snug font-bold text-balance text-wine decoration-2 underline-offset-4 group-hover:underline min-[1100px]:text-[1.375rem]">
                       {card.title}
-                    </h4>
-                    <p className="mt-2 text-[14px] leading-[1.2] font-light [font-family:var(--font-lexend)] text-[#580a0a] line-clamp-3 max-[680px]:text-[13px]">
-                      {card.summary}
-                    </p>
+                    </h3>
+                    <p className="mt-2 line-clamp-3 text-[1rem] leading-relaxed text-wine">{card.summary}</p>
                   </article>
                 </Link>
               ))}
             </div>
+            <div className="wrap mt-4 -mb-6 flex justify-end min-[1100px]:-mb-10">
+              <Link
+                href="/blog"
+                aria-label={activeLanguage === "VIE" ? "Xem tất cả tin tức" : "See all news"}
+                className="focus-ring block w-[5.5rem] rounded-lg py-3 transition-transform duration-200 ease-out hover:translate-x-1.5"
+              >
+                <Image src={newsArrowSrc} alt="" width={58} height={84} className="w-full" />
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </div>
+    </SitePage>
   );
 }

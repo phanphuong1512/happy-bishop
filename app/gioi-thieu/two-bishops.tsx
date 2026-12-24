@@ -71,7 +71,7 @@ export function TwoBishops() {
   return (
     <div className="grid items-center gap-10 min-[900px]:grid-cols-[1fr_minmax(0,540px)] min-[900px]:gap-16">
       <div>
-        <h2 className="text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.15] font-bold text-balance">
+        <h2 className="t-h2">
           {t("Tại sao là “Happy Bishops”?", "Why “Happy Bishops”?")}
         </h2>
         <div className="mt-6 max-w-[58ch] space-y-4 font-read text-[1.125rem] leading-[1.65]">

@@ -14,8 +14,8 @@ export function SiteFooter() {
         className="checker h-10 [--sq-dark:#8e2b2b] [--sq-light:#eb979b] [--sq:80px]"
         aria-hidden="true"
       />
-      <div className="wrap grid gap-10 pt-14 pb-12 min-[900px]:grid-cols-[1.5fr_1fr_1fr]">
-        <div>
+      <div className="wrap grid gap-10 pt-14 pb-12 min-[600px]:grid-cols-2 min-[900px]:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="min-[600px]:max-[899px]:col-span-2">
           <p className="font-round text-[1.5rem] leading-none tracking-[0.7em] text-[#ffb3ad] lowercase">
             happy
           </p>

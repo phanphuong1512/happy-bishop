@@ -15,6 +15,7 @@ import {
 } from "react";
 import { AlertCircle, CheckCircle2, Pencil, Trash2, Upload, X } from "lucide-react";
 import { Cover } from "@/app/blog/parts";
+import { LogoLoader } from "@/components/site/page-loader";
 import { assets } from "@/components/site/shared";
 
 export const label = "mb-2 block font-medium";
@@ -85,7 +86,8 @@ export function AdminShell({
   if (!authorized) {
     return (
       <main className="flex min-h-screen items-center justify-center font-display">
-        <p role="status" className="text-[1.125rem] font-medium">
+        <LogoLoader />
+        <p role="status" className="sr-only">
           Đang kiểm tra quyền truy cập
         </p>
       </main>

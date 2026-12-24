@@ -1,0 +1,142 @@
+/* The club logo hovering while a chessboard glides under it, one diagonal at a
+   time, the way a bishop moves. The logo is inlined so it is there at first paint. */
+.logo-loader {
+  --sq: 56px;
+  --beat: 1.15s;
+  position: relative;
+  width: 260px;
+  height: 230px;
+}
+
+.logo-loader-board {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 260px;
+  height: 260px;
+  overflow: hidden;
+  transform: translate(-50%, 50%) translateY(-62px) perspective(700px) rotateX(62deg) rotateZ(45deg);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent);
+}
+
+.logo-loader-board::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--sq) * -1);
+  background: conic-gradient(#ef9f9f 25%, #ffeccf 0 50%, #ef9f9f 0 75%, #ffeccf 0) 0 0 / var(--sq) var(--sq);
+  animation: loader-glide var(--beat) cubic-bezier(0.65, 0, 0.2, 1) infinite;
+}
+
+.logo-loader-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 51px;
+  width: 76px;
+  height: 20px;
+  margin-left: -38px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(88, 10, 10, 0.5), transparent);
+  animation: loader-shadow var(--beat) ease-in-out infinite;
+}
+
+.logo-loader-mark {
+  position: absolute;
+  left: 50%;
+  bottom: 68px;
+  width: 102px;
+  height: 119px;
+  margin-left: -51px;
+  background: url("data:image/webp;base64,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") center / contain no-repeat;
+  transform-origin: 50% 100%;
+  animation: loader-hop var(--beat) cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+
+/* One tile along both axes is one step along the board's diagonal. */
+@keyframes loader-glide {
+  to {
+    transform: translate(var(--sq), var(--sq));
+  }
+}
+
+@keyframes loader-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: scale(1.05, 0.95);
+  }
+  48% {
+    transform: translateY(-20px) rotate(-5deg) scale(0.98, 1.03);
+  }
+  86% {
+    transform: scale(1.03, 0.97);
+  }
+}
+
+@keyframes loader-shadow {
+  48% {
+    transform: scale(0.68);
+    opacity: 0.55;
+  }
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 300ms ease,
+    visibility 0s 300ms;
+}
+
+.page-loader:not([data-state]) *,
+.page-loader:not([data-state]) *::before {
+  animation-play-state: paused;
+}
+
+/* First visit: covers the page until it is ready. The animation is a fallback
+   that lifts the cover even if scripts never run. */
+.page-loader[data-state="opening"] {
+  visibility: visible;
+  opacity: 1;
+  background: #fff6e3;
+  animation: loader-lift 400ms 6s forwards;
+}
+
+/* Between pages: waits a moment so quick page changes never flash. */
+.page-loader[data-state="leaving"] {
+  visibility: visible;
+  opacity: 1;
+  background: rgba(255, 246, 227, 0.82);
+  backdrop-filter: blur(10px);
+  transition:
+    opacity 220ms ease 140ms,
+    visibility 0s 140ms;
+}
+
+@keyframes loader-lift {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-loader-board::before,
+  .logo-loader-shadow,
+  .logo-loader-mark {
+    animation: none;
+  }
+}
+
+@media print {
+  .page-loader {
+    display: none;
+  }
+}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Comfortaa, Lexend, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
+import "./loader.css";
 
 const lexend = Lexend({
   subsets: ["latin", "latin-ext", "vietnamese"],
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
   },
 };
 
+import { PageLoader } from "@/components/site/page-loader";
 import { LanguageProvider } from "@/context/language-context";
 
 export default function RootLayout({
@@ -49,7 +51,10 @@ export default function RootLayout({
     >
       
       <body className="min-h-full">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          {children}
+          <PageLoader />
+        </LanguageProvider>
       </body>
     </html>
   );

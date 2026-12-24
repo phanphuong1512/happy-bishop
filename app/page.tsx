@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { MeetupDay } from "@/components/site/meetup-day";
 import { SitePage } from "@/components/site/page";
 import { links } from "@/components/site/shared";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -19,8 +20,6 @@ const galleryImg4 = "https://assets.happybishops.com/hb-assets/4.webp";
 const galleryImg5 = "https://assets.happybishops.com/hb-assets/5.webp";
 const galleryImg6 = "https://assets.happybishops.com/hb-assets/6.webp";
 const viewMoreIconSrc = "/go_to_button.svg";
-const scheduleCalendarIconSrc = "/calendar.svg";
-const schedulePinIconSrc = "/map.svg";
 const newsRookSrc = "https://assets.happybishops.com/hb-assets/rook.webp";
 const newsCard1Src = "https://assets.happybishops.com/hb-assets/1.webp";
 const newsCard2Src = "https://assets.happybishops.com/hb-assets/2.webp";
@@ -37,9 +36,6 @@ const staircase = [
   { src: galleryImg4, place: "left-0 top-[60.83%] h-[39.17%] w-[51.66%]" },
   { src: galleryImg5, place: "left-[52.44%] top-[47.91%] h-[52.09%] w-[23.28%]" },
 ];
-
-/** Wednesday is the only day with an event, so it gets the room to be read. */
-const weekColumns = "grid grid-cols-[1fr_1fr_2.7fr_1fr_1fr_1fr_1fr] min-[1000px]:grid-cols-[1fr_1fr_2.3fr_1fr_1fr_1fr_1fr]";
 
 const localizedText: Record<
   Language,
@@ -380,46 +376,31 @@ export default function HomePage() {
 
           <div className="mt-8 rounded-2xl bg-coral/5 max-[699px]:hidden">
             <h2 className="t-h3 px-5 pt-5 text-ruby">{scheduleMonthLabel}</h2>
-            <div className={`mt-5 pb-3 text-center text-[1.375rem] leading-none font-bold text-ruby ${weekColumns}`}>
+            <div className="mt-5 pb-3 text-center text-[1.375rem] leading-none font-bold text-ruby grid grid-cols-7">
               {text.weekdayLabels.map((label) => (
                 <span key={label}>{label}</span>
               ))}
             </div>
-            <div className={`overflow-hidden rounded-2xl border border-oxblood/50 bg-coral/15 ${weekColumns}`}>
+            <div className="rounded-2xl border border-oxblood/50 bg-coral/15 grid grid-cols-7">
               {calendarCells.map((cell, index) => {
-                const event = cell.dayOfWeek === 3 ? scheduleTemplates.wednesday : undefined;
+                if (cell.day !== null && cell.dayOfWeek === 3) {
+                  return (
+                    <MeetupDay
+                      key={cell.id}
+                      day={cell.day}
+                      label={text.scheduleDayAriaPrefix}
+                      meetup={scheduleTemplates.wednesday}
+                    />
+                  );
+                }
                 return (
                   <div
                     key={cell.id}
-                    className={`min-h-[5.75rem] border-oxblood/50 p-2.5 ${index < 7 ? "" : "border-t"} ${
+                    className={`min-h-[6.5rem] border-oxblood/50 p-2.5 ${index < 7 ? "" : "border-t"} ${
                       index % 7 === 6 ? "" : "border-r"
-                    } ${event ? "z-10 -m-px rounded-xl border-3! border-ruby! bg-cream/75" : ""}`}
-                    aria-label={cell.day ? `${text.scheduleDayAriaPrefix} ${cell.day}` : undefined}
+                    }`}
                   >
-                    {event ? (
-                      <div className="flex gap-3.5 text-oxblood min-[1000px]:gap-5">
-                        <p className="min-w-[1.3em] text-[1.75rem] leading-none font-bold text-ruby tabular-nums">
-                          {cell.day}
-                        </p>
-                        <div className="font-read">
-                          <p className="flex items-center gap-2 text-[1.0625rem] leading-tight font-bold">
-                            <Image src={scheduleCalendarIconSrc} alt="" width={16} height={14} className="w-4 shrink-0" />
-                            {event.time}
-                          </p>
-                          <p className="mt-1.5 flex items-start gap-2 text-[1rem] leading-tight font-semibold italic">
-                            <Image src={schedulePinIconSrc} alt="" width={16} height={14} className="mt-0.5 w-4 shrink-0" />
-                            <span>
-                              {event.place}
-                              <span className="mt-0.5 block text-[0.875rem] leading-snug font-normal text-wine">
-                                {event.address}
-                              </span>
-                            </span>
-                          </p>
-                        </div>
-                      </div>
-                    ) : (
-                      cell.day && <p className="text-[1rem] leading-none font-bold text-ruby">{cell.day}</p>
-                    )}
+                    {cell.day && <p className="text-[1rem] leading-none font-bold text-ruby">{cell.day}</p>}
                   </div>
                 );
               })}

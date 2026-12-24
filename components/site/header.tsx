@@ -8,6 +8,7 @@ import { useLanguage, type Language } from "@/context/language-context";
 import { assets, useT } from "./shared";
 
 const navItems = [
+  { href: "/", vi: "Trang chủ", en: "Home" },
   { href: "/gioi-thieu", vi: "Giới thiệu", en: "About" },
   { href: "/su-kien", vi: "Sự kiện", en: "Events" },
   { href: "/blog", vi: "Tin tức", en: "News" },
@@ -61,7 +62,7 @@ export function SiteHeader() {
       </Link>
 
       <nav
-        className="col-start-1 row-start-1 z-20 flex min-h-[52px] items-center justify-center gap-[clamp(1rem,2.2vw,2.6rem)] pr-[12.8rem] pl-[9.8rem] max-[1080px]:pr-[11rem] max-[1080px]:pl-[5rem] max-[899px]:hidden"
+        className="col-start-1 row-start-1 z-20 flex min-h-[52px] items-center justify-center gap-[clamp(0.85rem,2vw,2.4rem)] pr-[12.8rem] pl-[9.8rem] max-[1080px]:pr-[11rem] max-[1080px]:pl-[5rem] max-[899px]:hidden"
         aria-label={t("Điều hướng chính", "Main navigation")}
       >
         {navItems.map((item) => (

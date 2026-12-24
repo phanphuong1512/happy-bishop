@@ -151,7 +151,7 @@ img {
 
 .btn-quiet {
   border: 2px solid var(--color-oxblood);
-  background: transparent;
+  background: var(--color-cream);
   color: var(--color-oxblood);
   box-shadow: none;
 }

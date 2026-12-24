@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Happy Bishops",
+  title: { default: "Happy Bishops", template: "%s | Happy Bishops" },
   description: "Happy Bishops chess community website",
   icons: {
     icon: "/favicon.ico",

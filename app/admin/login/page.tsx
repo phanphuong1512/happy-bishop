@@ -2,21 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, User, ArrowLeft } from "lucide-react";
-
-const logoSrc = "https://assets.happybishops.com/hb-assets/logo.webp";
+import { useState, type FormEvent } from "react";
+import { assets } from "@/components/site/shared";
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleLogin = async (event: FormEvent) => {
+    event.preventDefault();
     setLoading(true);
     setErrorMsg("");
 
@@ -26,103 +25,103 @@ export default function AdminLoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
       });
-
       const data = await res.json();
 
       if (res.ok && data.success) {
         router.push("/admin/blog");
-      } else {
-        setErrorMsg(data.message || "Tài khoản hoặc mật khẩu không đúng!");
+        return;
       }
-    } catch (err) {
-      setErrorMsg("Đã xảy ra lỗi kết nối!");
-    } finally {
-      setLoading(false);
+      setErrorMsg(data.message || "Tài khoản hoặc mật khẩu không đúng.");
+    } catch {
+      setErrorMsg("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.");
     }
+    setLoading(false);
   };
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-[#fff6e3] p-4">
-      <div className="absolute top-6 left-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm font-bold text-[#8e2b2b] hover:text-[#f78181] transition-colors [font-family:var(--font-lexend)]"
-        >
-          <ArrowLeft className="w-4 h-4" /> Trang chủ
-        </Link>
+    <main className="grid min-h-screen font-display text-wine min-[900px]:grid-cols-[1fr_1.1fr]">
+      <div className="relative overflow-hidden bg-oxblood max-[899px]:h-[200px]" aria-hidden="true">
+        <div className="absolute inset-x-0 bottom-[22%] max-[899px]:bottom-6 max-[899px]:scale-50 max-[899px]:[transform-origin:50%_100%]">
+          <div className="hero-floor checker" />
+        </div>
+        <div className="absolute bottom-[21%] left-1/2 -translate-x-1/2 max-[899px]:bottom-5">
+          <Image
+            src={assets.bishop}
+            alt=""
+            width={300}
+            height={400}
+            priority
+            className="piece-bishop h-[380px]! w-auto max-w-none! drop-shadow-[0_18px_14px_rgba(60,5,10,0.45)] max-[899px]:h-[150px]!"
+          />
+        </div>
       </div>
 
-      <div className="w-full max-w-md rounded-3xl border border-[rgba(142,43,43,0.2)] bg-[#fff6e3] p-8 shadow-xl">
-        <div className="flex flex-col items-center text-center">
-          <Image
-            src={logoSrc}
-            alt="Happy Bishops Logo"
-            width={70}
-            height={82}
-            className="w-14 h-auto"
-            priority
-          />
-          <h1 className="mt-4 text-[26px] font-bold [font-family:var(--font-lexend)] text-[#8e2b2b]">
-            Đăng nhập Quản Trị
+      <div className="flex flex-col justify-center px-6 py-12 min-[900px]:px-[12%]">
+        <div className="w-full max-w-[420px]">
+          <h1 className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.15] font-bold text-oxblood">
+            Đăng nhập quản trị
           </h1>
-          <p className="mt-1 text-sm [font-family:var(--font-source-serif-4)] italic text-[#580a0a]">
-            Vui lòng nhập tài khoản admin để quản lý nội dung
+          <p className="mt-3 font-read text-[1.125rem] leading-relaxed">
+            Dành cho ban quản trị Happy Bishops để viết và sửa bài.
           </p>
-        </div>
 
-        {errorMsg && (
-          <div className="mt-4 rounded-xl bg-red-100 p-3 text-center text-xs font-bold text-red-700 [font-family:var(--font-lexend)]">
-            {errorMsg}
-          </div>
-        )}
-
-        <form onSubmit={handleLogin} className="mt-6 space-y-4 [font-family:var(--font-lexend)]">
-          <div>
-            <label className="block text-xs font-bold text-[#8e2b2b] uppercase tracking-wider mb-1.5">
-              Tài khoản
-            </label>
-            <div className="relative">
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-[#8e2b2b]/60">
-                <User className="w-4 h-4" />
-              </div>
+          <form onSubmit={handleLogin} className="mt-9 space-y-5">
+            <div>
+              <label htmlFor="username" className="mb-2 block font-medium">
+                Tài khoản
+              </label>
               <input
+                id="username"
                 type="text"
                 required
+                autoComplete="username"
+                autoCapitalize="none"
                 value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Nhập tên tài khoản"
-                className="w-full rounded-xl border border-[rgba(142,43,43,0.25)] bg-white py-2.5 pl-10 pr-4 text-sm font-semibold text-[#8e2b2b] placeholder-[#8e2b2b]/40 focus:border-[#8e2b2b] focus:outline-none"
+                onChange={(event) => setUsername(event.target.value)}
+                className="field"
               />
             </div>
-          </div>
 
-          <div>
-            <label className="block text-xs font-bold text-[#8e2b2b] uppercase tracking-wider mb-1.5">
-              Mật khẩu
-            </label>
-            <div className="relative">
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-[#8e2b2b]/60">
-                <Lock className="w-4 h-4" />
+            <div>
+              <div className="mb-1 flex items-center justify-between">
+                <label htmlFor="password" className="font-medium">
+                  Mật khẩu
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="focus-ring cursor-pointer rounded-sm text-[0.9375rem] font-medium text-oxblood underline underline-offset-4"
+                >
+                  {showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                </button>
               </div>
               <input
-                type="password"
+                id="password"
+                type={showPassword ? "text" : "password"}
                 required
+                autoComplete="current-password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Nhập mật khẩu"
-                className="w-full rounded-xl border border-[rgba(142,43,43,0.25)] bg-white py-2.5 pl-10 pr-4 text-sm font-semibold text-[#8e2b2b] placeholder-[#8e2b2b]/40 focus:border-[#8e2b2b] focus:outline-none"
+                onChange={(event) => setPassword(event.target.value)}
+                aria-describedby={errorMsg ? "login-error" : undefined}
+                className="field"
               />
             </div>
-          </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="mt-6 flex w-full items-center justify-center rounded-xl border border-[#c86a6c] bg-linear-to-b from-[#b63d3f] via-[#a43638] to-[#8f2a2d] py-3 text-base font-bold text-[#fff6e3] shadow-md hover:brightness-105 active:translate-y-[1px] disabled:opacity-50 transition-all cursor-pointer"
-          >
-            {loading ? "Đang xử lý..." : "Đăng nhập →"}
-          </button>
-        </form>
+            {errorMsg && (
+              <p id="login-error" role="alert" className="rounded-xl bg-[#ffdcd9] px-4 py-3 font-medium text-[#7d1020]">
+                {errorMsg}
+              </p>
+            )}
+
+            <button type="submit" disabled={loading} className="btn focus-ring w-full">
+              {loading ? "Đang đăng nhập" : "Đăng nhập"}
+            </button>
+          </form>
+
+          <Link href="/" className="prose-link mt-10 inline-flex min-h-[44px] items-center">
+            Về trang chủ
+          </Link>
+        </div>
       </div>
     </main>
   );

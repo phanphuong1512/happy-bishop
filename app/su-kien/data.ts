@@ -2,6 +2,10 @@ export type Tournament = {
   id: string;
   slug: string;
   title: string;
+  /** Short name for lists and the on-page index */
+  shortTitle: string;
+  /** YYYY-MM-DD */
+  date: string;
   time: string;
   location: string;
   format: string;
@@ -23,6 +27,10 @@ export type Workshop = {
   id: string;
   slug: string;
   title: string;
+  /** Short name for lists and the on-page index */
+  shortTitle: string;
+  /** YYYY-MM-DD */
+  date: string;
   time: string;
   location: string;
   format: string;
@@ -36,6 +44,8 @@ export const tournaments: Tournament[] = [
   {
     id: "nhanh-nhu-chop-2026",
     slug: "nhanh-nhu-chop-2026",
+    shortTitle: "Nhanh Như Chớp",
+    date: "2026-02-01",
     title: "Giải cờ vua “Nhanh Như Chớp” – Happy Bishops",
     time: "8:30 – 12:00, Chủ nhật ngày 01/02/2026",
     location: "Urban Station Coffee, 7 Nguyễn Ngọc Doãn, Đống Đa, Hà Nội",
@@ -58,6 +68,8 @@ export const tournaments: Tournament[] = [
   {
     id: "dong-doi-hssv-2025",
     slug: "dong-doi-hssv-2025",
+    shortTitle: "Đồng đội HSSV tranh Cup 2025",
+    date: "2025-12-28",
     title: "Giải Cờ vua Đồng đội các CLB Học sinh – Sinh viên tranh Cup Happy Bishops 2025",
     time: "28/12/2025",
     location: "Hà Nội",
@@ -70,12 +82,17 @@ export const tournaments: Tournament[] = [
       "Ngày thi đấu chính thức diễn ra trong không khí sôi nổi với nhiều ván đấu hấp dẫn. Các đội đã thể hiện tinh thần thi đấu nghiêm túc, chiến thuật đồng đội rõ ràng và niềm đam mê cờ vua của cộng đồng học sinh – sinh viên.",
       "Sau các vòng thi đấu, FTU Chess Academy (FCA 2) đã xuất sắc giành chức vô địch của Giải Cờ vua Đồng đội các CLB Học sinh – Sinh viên tranh Cup Happy Bishops 2025. Giải đấu khép lại thành công, để lại nhiều khoảnh khắc đáng nhớ và tiếp tục khẳng định vai trò của Happy Bishops trong việc xây dựng một cộng đồng cờ vua phong trào năng động dành cho học sinh – sinh viên.",
     ],
+    results: {
+      first: "FTU Chess Academy (FCA 2)",
+    },
     workshopLink: "/su-kien/workshop",
     drawLink: "/blog/boc-tham-chia-bang-happy-bishops-2025",
   },
   {
     id: "lady-chess-2025",
     slug: "lady-chess-2025",
+    shortTitle: "Lady Chess 2025",
+    date: "2025-10-26",
     title: "Lady Chess 2025 – Nơi những nữ kỳ thủ tỏa sáng",
     time: "8:30 – 11:30, Chủ nhật 26/10/2025",
     location: "Urban Station Coffee, 7 Nguyễn Ngọc Doãn, Đống Đa, Hà Nội",
@@ -92,6 +109,8 @@ export const tournaments: Tournament[] = [
   {
     id: "under-1800-2025",
     slug: "under-1800-2025",
+    shortTitle: "Under 1800",
+    date: "2025-09-28",
     title: "Giải cờ chớp Under 1800 – Happy Bishops",
     time: "8:30 – 12:00, Chủ nhật 28/09/2025",
     location: "Urban Station Coffee, 7 Nguyễn Ngọc Doãn, Đống Đa, Hà Nội",
@@ -114,6 +133,8 @@ export const tournaments: Tournament[] = [
   {
     id: "ra-mat-cong-dong-2025",
     slug: "ra-mat-cong-dong-2025",
+    shortTitle: "Giải ra mắt cộng đồng",
+    date: "2025-07-27",
     title: "Happy Bishops – Giải cờ chớp ra mắt cộng đồng",
     time: "8:30 – 12:00, Chủ nhật 27/07/2025",
     location: "Urban Station Coffee, 7 Nguyễn Ngọc Doãn, Đống Đa, Hà Nội",
@@ -142,6 +163,8 @@ export const workshops: Workshop[] = [
   {
     id: "boc-tham-trong-tai-co-ban-2025",
     slug: "boc-tham-trong-tai-co-ban-2025",
+    shortTitle: "Bốc thăm & Trọng tài cơ bản",
+    date: "2025-11-30",
     title: "Workshop “Bốc thăm & Trọng tài cơ bản” – Happy Bishops",
     time: "Sáng Chủ nhật 30/11/2025",
     location: "Hà Nội",

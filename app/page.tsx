@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { SiteHeader } from "@/components/site/header";
+import { links } from "@/components/site/shared";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Language = "VIE" | "ENG";
 
-const logoSrc = "https://assets.happybishops.com/hb-assets/logo.webp";
 const heroBoardSrc = "https://assets.happybishops.com/hb-assets/hero.webp";
 const floatingPawnSrc = "https://assets.happybishops.com/hb-assets/pawn.webp";
 const floatingBishopSrc =
@@ -29,9 +30,6 @@ const newsArrowSrc = "/go_to_button_white.svg";
 const localizedText: Record<
   Language,
   {
-    navLabels: string[];
-    navAriaLabel: string;
-    languageSwitcherAriaLabel: string;
     heroImageAlt: string;
     heroSubtitle: string;
     heroDescription: string;
@@ -52,9 +50,6 @@ const localizedText: Record<
   }
 > = {
   VIE: {
-    navLabels: ["Giới thiệu", "Sự kiện", "Tin tức", "Cộng đồng", "Liên hệ"],
-    navAriaLabel: "Điều hướng chính",
-    languageSwitcherAriaLabel: "Ngôn ngữ",
     heroImageAlt: "Bàn cờ và quân cờ Happy Bishops",
     heroSubtitle: "Không chỉ đơn thuần là một câu lạc bộ",
     heroDescription:
@@ -92,9 +87,6 @@ const localizedText: Record<
     ],
   },
   ENG: {
-    navLabels: ["About", "Events", "News", "Community", "Contact"],
-    navAriaLabel: "Main navigation",
-    languageSwitcherAriaLabel: "Language",
     heroImageAlt: "Happy Bishops chess board and pieces",
     heroSubtitle: "More than just a chess club",
     heroDescription:
@@ -133,14 +125,6 @@ const localizedText: Record<
   },
 };
 
-const navHrefs = [
-  "/gioi-thieu",
-  "/su-kien",
-  "/blog",
-  "/#cong-dong",
-  "/lien-he",
-];
-
 const scheduleEventTemplatesByLanguage: Record<
   Language,
   {
@@ -170,16 +154,11 @@ const scheduleEventTemplatesByLanguage: Record<
 import { useLanguage } from "@/context/language-context";
 
 export default function HomePage() {
-  const { language: activeLanguage, setLanguage: setActiveLanguage } = useLanguage();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { language: activeLanguage } = useLanguage();
   const [mobileGalleryIndex, setMobileGalleryIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
   const text = localizedText[activeLanguage];
   const scheduleTemplates = scheduleEventTemplatesByLanguage[activeLanguage];
-  const navItems = text.navLabels.map((label, index) => ({
-    label,
-    href: navHrefs[index],
-  }));
   const now = new Date();
   const currentYear = now.getFullYear();
   const currentMonthIndex = now.getMonth();
@@ -267,186 +246,7 @@ export default function HomePage() {
       className="relative mx-auto mt-[0.6rem] mb-0 min-h-screen w-[calc(100%-1.2rem)] max-w-[1320px] overflow-visible max-[680px]:w-[calc(100%-0.8rem)] max-[680px]:mt-[0.4rem]"
       data-node-id="1:4"
     >
-      <header className="relative grid min-h-[82px] grid-cols-1 items-center pb-4 max-[680px]:min-h-[68px] max-[680px]:pb-3">
-        <div
-          className="col-start-1 row-start-1 h-[52px] w-full rounded-2xl bg-linear-to-r from-[#f18a8a] via-[#f78181] to-[#ee7b7b] shadow-[0_10px_20px_rgba(158,26,51,0.12)] max-[680px]:h-[44px]"
-          aria-hidden="true"
-        />
-
-        <Link
-          href="/"
-          prefetch={false}
-          className="col-start-1 row-start-1 z-30 ml-[0.8rem] inline-flex w-fit max-[680px]:ml-[0.6rem]"
-          aria-label={activeLanguage === "VIE" ? "Trang chủ" : "Home"}
-        >
-          <Image
-            src={logoSrc}
-            alt="Happy Bishops logo"
-            width={90}
-            height={106}
-            priority
-            className="w-[52px] h-auto max-[680px]:w-[44px]"
-          />
-        </Link>
-
-        <nav
-          className="col-start-1 row-start-1 z-20 flex items-center min-h-[52px] px-[9.8rem] py-[0.25rem] pr-[12.8rem] max-[1080px]:min-h-[48px] max-[1080px]:px-[4.8rem] max-[1080px]:pr-[7.7rem] max-[530px]:min-h-[44px] max-[530px]:px-[4.2rem]"
-          aria-label={text.navAriaLabel}
-        >
-          <div className="flex h-[52px] w-full items-center justify-center gap-[clamp(1rem,2.2vw,2.6rem)] max-[1080px]:h-[48px] max-[1080px]:gap-4 max-[1080px]:overflow-x-auto max-[1080px]:[scrollbar-width:none] max-[1080px]:[&::-webkit-scrollbar]:hidden max-[530px]:hidden">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                prefetch={false}
-                className="inline-flex items-center whitespace-nowrap text-[1.08rem] leading-[1.1] font-bold tracking-[0.01em] text-white underline-offset-2 hover:underline max-[1080px]:text-[0.56rem]"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="hidden h-full w-full items-center justify-center gap-2 max-[530px]:flex">
-            <Link
-              href="/"
-              prefetch={false}
-              className="inline-flex items-center whitespace-nowrap rounded-lg bg-white/14 px-2.5 py-1.5 text-[0.72rem] leading-[1] font-bold tracking-[0.01em] text-white underline-offset-2 hover:underline"
-            >
-              {activeLanguage === "VIE" ? "Trang chủ" : "Home"}
-            </Link>
-            {navItems.slice(0, 2).map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                prefetch={false}
-                className="inline-flex items-center whitespace-nowrap rounded-lg bg-white/14 px-2.5 py-1.5 text-[0.72rem] leading-[1] font-bold tracking-[0.01em] text-white underline-offset-2 hover:underline"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
-
-        <div
-          className="col-start-1 row-start-1 z-20 mr-[0.8rem] grid min-h-[52px] justify-self-end [grid-template-columns:4.2rem_3px_4.2rem] items-center gap-x-[0.28rem] max-[1080px]:mr-[0.5rem] max-[1080px]:min-h-[48px] max-[1080px]:[grid-template-columns:3.35rem_2px_3.35rem] max-[1080px]:gap-x-[0.2rem] max-[530px]:hidden"
-          aria-label={text.languageSwitcherAriaLabel}
-        >
-          <button
-            type="button"
-            className={`inline-flex w-full cursor-pointer items-center justify-center rounded-xl border-[2px] bg-transparent px-[0.42rem] py-[0.25rem] text-[1rem] leading-none font-bold text-white transition-colors duration-200 max-[1080px]:px-[0.3rem] max-[1080px]:py-[0.15rem] max-[1080px]:text-[0.6rem] max-[1080px]:border-[1.5px] focus-visible:outline-none focus-visible:border-white ${
-              activeLanguage === "VIE"
-                ? "border-white bg-white/10"
-                : "border-transparent"
-            }`}
-            aria-pressed={activeLanguage === "VIE"}
-            onClick={() => setActiveLanguage("VIE")}
-          >
-            VIE
-          </button>
-          <span
-            className="block h-[31px] w-[3px] rounded-full bg-white/95 max-[1080px]:h-[18px] max-[1080px]:w-[2px]"
-            aria-hidden="true"
-          />
-          <button
-            type="button"
-            className={`inline-flex w-full cursor-pointer items-center justify-center rounded-xl border-[2px] bg-transparent px-[0.42rem] py-[0.25rem] text-[1rem] leading-none font-bold text-white transition-colors duration-200 max-[1080px]:px-[0.3rem] max-[1080px]:py-[0.15rem] max-[1080px]:text-[0.6rem] max-[1080px]:border-[1.5px] focus-visible:outline-none focus-visible:border-white ${
-              activeLanguage === "ENG"
-                ? "border-white bg-white/10"
-                : "border-transparent"
-            }`}
-            aria-pressed={activeLanguage === "ENG"}
-            onClick={() => setActiveLanguage("ENG")}
-          >
-            ENG
-          </button>
-        </div>
-
-        {/* Hamburger Menu Button (Mobile) */}
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="col-start-1 row-start-1 z-30 justify-self-end mr-[0.6rem] hidden min-h-[44px] w-[44px] flex-col items-center justify-center gap-[6px] rounded-lg bg-white/10 transition-colors duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white max-[530px]:flex"
-          aria-label="Toggle menu"
-          aria-expanded={isMenuOpen}
-        >
-          <span
-            className={`block h-[2px] w-[24px] bg-white transition-all duration-300 ${
-              isMenuOpen ? "translate-y-[10px] rotate-45" : ""
-            }`}
-            aria-hidden="true"
-          />
-          <span
-            className={`block h-[2px] w-[24px] bg-white transition-all duration-300 ${
-              isMenuOpen ? "opacity-0" : ""
-            }`}
-            aria-hidden="true"
-          />
-          <span
-            className={`block h-[2px] w-[24px] bg-white transition-all duration-300 ${
-              isMenuOpen ? "-translate-y-[10px] -rotate-45" : ""
-            }`}
-            aria-hidden="true"
-          />
-        </button>
-      </header>
-
-      {/* Mobile Menu Sidebar */}
-      {isMenuOpen && (
-        <>
-          <div
-            className="fixed inset-0 z-30 bg-black/50 max-[530px]:block hidden"
-            onClick={() => setIsMenuOpen(false)}
-            aria-hidden="true"
-          />
-          <div className="col-start-1 row-start-1 fixed right-0 top-[70px] z-40 w-[280px] max-[530px]:block hidden rounded-3xl bg-[#f78181] shadow-lg">
-            <nav className="flex flex-col space-y-0 border-b border-white/20">
-              {navItems.slice(2).map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  prefetch={false}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="px-6 py-4 text-[16px] font-bold text-white hover:bg-white/15 transition-colors first:rounded-t-3xl"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-            <div className="flex items-center justify-center gap-3 border-t border-white/20 px-4 py-4">
-              <button
-                type="button"
-                className={`inline-flex flex-1 cursor-pointer items-center justify-center rounded-lg border-[2px] bg-transparent px-3 py-2 text-[14px] font-bold text-white transition-colors duration-200 focus-visible:outline-none focus-visible:border-white ${
-                  activeLanguage === "VIE"
-                    ? "border-white bg-white/20"
-                    : "border-white/40"
-                }`}
-                aria-pressed={activeLanguage === "VIE"}
-                onClick={() => {
-                  setActiveLanguage("VIE");
-                  setIsMenuOpen(false);
-                }}
-              >
-                VIE
-              </button>
-              <button
-                type="button"
-                className={`inline-flex flex-1 cursor-pointer items-center justify-center rounded-lg border-[2px] bg-transparent px-3 py-2 text-[14px] font-bold text-white transition-colors duration-200 focus-visible:outline-none focus-visible:border-white ${
-                  activeLanguage === "ENG"
-                    ? "border-white bg-white/20"
-                    : "border-white/40"
-                }`}
-                aria-pressed={activeLanguage === "ENG"}
-                onClick={() => {
-                  setActiveLanguage("ENG");
-                  setIsMenuOpen(false);
-                }}
-              >
-                ENG
-              </button>
-            </div>
-          </div>
-        </>
-      )}
+      <SiteHeader />
 
       <section className="relative grid min-h-[760px] overflow-visible gap-3 min-[1081px]:grid-cols-[minmax(340px,1fr)_minmax(420px,1.25fr)] max-[1080px]:min-h-auto max-[680px]:gap-0">
         <div className="relative z-20 max-w-[540px] pl-[0.35rem] pt-[2.75rem] max-[1080px]:max-w-full max-[1080px]:pl-[0.1rem] max-[1080px]:pt-[1.7rem] max-[680px]:pl-[0.2rem] max-[680px]:pt-[1.2rem]">
@@ -477,7 +277,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative mt-8 grid gap-8 min-[1081px]:grid-cols-[minmax(340px,1fr)_minmax(902px,1fr)] max-[1080px]:mt-6 max-[680px]:mt-4 max-[680px]:gap-2 max-[680px]:grid-cols-1">
+      <section id="cong-dong" className="relative scroll-mt-[220px] max-[680px]:scroll-mt-[60px] mt-8 grid gap-8 min-[1081px]:grid-cols-[minmax(340px,1fr)_minmax(902px,1fr)] max-[1080px]:mt-6 max-[680px]:mt-4 max-[680px]:gap-2 max-[680px]:grid-cols-1">
         <div className="relative -top-[200px] z-20 w-[560px] max-w-none pl-[0.35rem] max-[1080px]:w-full max-[1080px]:max-w-[640px] max-[680px]:-top-[44px] max-[680px]:w-full max-[680px]:pl-[0.2rem]">
           <h3 className="text-[48px] leading-none font-medium [font-family:var(--font-lexend)] text-[var(--hb-deep-red)] max-[680px]:text-[32px]">
             {text.communityTitle}
@@ -486,12 +286,14 @@ export default function HomePage() {
             {text.communityDescription}
           </p>
 
-          <button
-            type="button"
-            className="mt-8 inline-flex h-[56px] min-w-[300px] items-center justify-center rounded-full border border-[#c86a6c] bg-linear-to-b from-[#b63d3f] via-[#a43638] to-[#8f2a2d] px-8 text-[24px] leading-none font-medium [font-family:var(--font-lexend)] text-[#fff6e3] shadow-[0_8px_0_#6f1f22,0_16px_22px_rgba(116,27,38,0.28)] transition-[transform,box-shadow,filter] duration-150 ease-out hover:brightness-105 active:translate-y-[4px] active:shadow-[0_4px_0_#6f1f22,0_8px_14px_rgba(116,27,38,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b63d3f]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fff8ec] max-[680px]:mt-5 max-[680px]:block max-[680px]:h-[48px] max-[680px]:min-w-[200px] max-[680px]:w-fit max-[680px]:px-6 max-[680px]:text-[18px] max-[680px]:mx-auto"
+          <a
+            href={links.zalo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex h-[56px] min-w-[300px] items-center justify-center rounded-full border border-[#c86a6c] bg-linear-to-b from-[#b63d3f] via-[#a43638] to-[#8f2a2d] px-8 text-[24px] leading-none font-medium [font-family:var(--font-lexend)] text-[#fff6e3] shadow-[0_8px_0_#6f1f22,0_16px_22px_rgba(116,27,38,0.28)] transition-[transform,box-shadow,filter] duration-150 ease-out hover:brightness-105 active:translate-y-[4px] active:shadow-[0_4px_0_#6f1f22,0_8px_14px_rgba(116,27,38,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b63d3f]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fff8ec] max-[680px]:mt-5 max-[680px]:flex max-[680px]:h-[48px] max-[680px]:min-w-[200px] max-[680px]:w-fit max-[680px]:px-6 max-[680px]:text-[18px] max-[680px]:mx-auto"
           >
             {text.joinNowLabel}
-          </button>
+          </a>
         </div>
 
         <div className="relative z-20 w-full max-w-[902px] justify-self-center min-[1081px]:justify-self-end">

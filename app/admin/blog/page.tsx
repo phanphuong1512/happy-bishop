@@ -249,7 +249,7 @@ export default function AdminBlogManagementPage() {
   const imageInput = (
     <input
       type="file"
-      accept="image/*"
+      accept="image/png,image/jpeg,image/webp,image/gif"
       disabled={uploadingImage}
       onChange={handleImageUpload}
       className="sr-only"

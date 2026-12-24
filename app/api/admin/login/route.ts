@@ -1,33 +1,36 @@
 import { NextResponse } from "next/server";
+import {
+  ADMIN_COOKIE,
+  SESSION_SECONDS,
+  createSessionToken,
+  isAdminConfigured,
+  verifyCredentials,
+} from "@/lib/admin-auth";
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const { username, password } = body;
-
-    if (username === "admin" && password === "anhlongchithanh@123") {
-      const response = NextResponse.json({ success: true, message: "Đăng nhập thành công!" });
-      
-      // Set secure HTTP-only auth cookie valid for 7 days
-      response.cookies.set("hb_admin_auth", "hb_authenticated_admin_session_2025", {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        path: "/",
-        maxAge: 60 * 60 * 24 * 7, // 7 days
-      });
-
-      return response;
-    }
-
+  if (!isAdminConfigured()) {
+    console.error("Admin login is closed: set ADMIN_PASSWORD (12+ chars) and ADMIN_SESSION_SECRET (32+ chars).");
     return NextResponse.json(
-      { success: false, message: "Tài khoản hoặc mật khẩu không chính xác!" },
-      { status: 401 }
-    );
-  } catch (error) {
-    return NextResponse.json(
-      { success: false, message: "Đã xảy ra lỗi máy chủ!" },
-      { status: 500 }
+      { success: false, message: "Đăng nhập quản trị chưa được cấu hình trên máy chủ." },
+      { status: 503 },
     );
   }
+
+  const body = await request.json().catch(() => null);
+  if (!verifyCredentials(body?.username, body?.password)) {
+    return NextResponse.json(
+      { success: false, message: "Tài khoản hoặc mật khẩu không đúng." },
+      { status: 401 },
+    );
+  }
+
+  const response = NextResponse.json({ success: true, message: "Đăng nhập thành công!" });
+  response.cookies.set(ADMIN_COOKIE, createSessionToken(), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: SESSION_SECONDS,
+  });
+  return response;
 }

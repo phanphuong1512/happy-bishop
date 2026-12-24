@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { isAuthorized } from "@/lib/admin-auth";
 
-async function isAuthorized() {
-  const cookieStore = await cookies();
-  const authCookie = cookieStore.get("hb_admin_auth");
-  return authCookie?.value === "hb_authenticated_admin_session_2025";
-}
+/** SVG is left out on purpose: it can carry scripts. */
+const imageExtensions: Record<string, string> = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/webp": "webp",
+  "image/gif": "gif",
+};
 
 export async function POST(request: Request) {
   if (!(await isAuthorized())) {
@@ -21,6 +23,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, message: "Không tìm thấy file tải lên!" }, { status: 400 });
     }
 
+    const fileExt = imageExtensions[file.type];
+    if (!fileExt) {
+      return NextResponse.json({ success: false, message: "Chỉ nhận ảnh PNG, JPG, WEBP hoặc GIF." }, { status: 400 });
+    }
+
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
@@ -29,7 +36,6 @@ export async function POST(request: Request) {
       const { env } = await getCloudflareContext();
       const r2 = (env as any)?.R2;
       if (r2) {
-        const fileExt = file.name.split(".").pop() || "png";
         const fileName = `blog/${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
         await r2.put(fileName, buffer, {
           httpMetadata: { contentType: file.type },

@@ -1,13 +1,7 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { isAuthorized } from "@/lib/admin-auth";
 import { getLocalDevBlogs, setLocalDevBlogs } from "../route";
-
-async function isAuthorized() {
-  const cookieStore = await cookies();
-  const authCookie = cookieStore.get("hb_admin_auth");
-  return authCookie?.value === "hb_authenticated_admin_session_2025";
-}
 
 async function getD1Database() {
   try {
@@ -128,7 +122,7 @@ export async function PUT(
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          Cookie: "hb_admin_auth=hb_authenticated_admin_session_2025",
+          Cookie: request.headers.get("cookie") ?? "",
         },
         body: JSON.stringify(body),
       });
@@ -185,7 +179,7 @@ export async function DELETE(
       const prodRes = await fetch(`https://happybishops.com/api/blogs/${id}`, {
         method: "DELETE",
         headers: {
-          Cookie: "hb_admin_auth=hb_authenticated_admin_session_2025",
+          Cookie: request.headers.get("cookie") ?? "",
         },
       });
       const prodData = await prodRes.json();

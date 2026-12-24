@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { ADMIN_COOKIE } from "@/lib/admin-auth";
 
 export async function POST() {
   const response = NextResponse.json({ success: true, message: "Đã đăng xuất!" });
-  response.cookies.set("hb_admin_auth", "", {
+  response.cookies.set(ADMIN_COOKIE, "", {
     httpOnly: true,
     path: "/",
     maxAge: 0,

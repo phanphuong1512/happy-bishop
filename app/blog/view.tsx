@@ -80,7 +80,7 @@ export function BlogView() {
             <h2 className="text-[clamp(2.25rem,5vw,4rem)] leading-[1.1] font-bold text-wine">
               {t("Bài trước đó", "Earlier stories")}
             </h2>
-            <div className="mt-12 grid gap-x-10 gap-y-16 min-[620px]:grid-cols-2 min-[1000px]:grid-cols-3">
+            <div className={`mt-12 grid gap-x-10 gap-y-16 min-[620px]:grid-cols-2 ${older.length === 2 || older.length === 4 ? "" : "min-[1000px]:grid-cols-3"}`}>
               {older.map((post) => (
                 <PostCard key={post.id} post={post} />
               ))}

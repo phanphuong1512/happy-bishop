@@ -146,7 +146,7 @@ export function AboutView() {
           {founders.map((founder, index) => (
             <div key={founder.name} className="contents">
               <div
-                className={`relative flex h-[240px] items-end justify-center min-[900px]:h-auto min-[900px]:min-h-[430px] ${
+                className={`relative flex h-[240px] items-center justify-center min-[900px]:h-auto min-[900px]:min-h-[430px] ${
                   index === 0 ? "bg-rose" : "bg-oxblood min-[900px]:order-last"
                 }`}
                 aria-hidden="true"
@@ -156,7 +156,7 @@ export function AboutView() {
                   alt=""
                   width={300}
                   height={400}
-                  className={`mb-6 h-[190px]! w-auto drop-shadow-[0_22px_16px_rgba(60,5,10,0.35)] min-[900px]:mb-12 min-[900px]:h-[340px]! ${index === 1 ? "-scale-x-100" : ""}`}
+                  className={`h-[210px]! w-auto drop-shadow-[0_22px_16px_rgba(60,5,10,0.35)] min-[900px]:h-[380px]! ${index === 1 ? "-scale-x-100" : ""}`}
                 />
               </div>
               <div className="bg-blush px-6 py-10 min-[900px]:p-14">

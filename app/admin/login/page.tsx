@@ -45,13 +45,14 @@ export default function AdminLoginPage() {
           <div className="hero-floor checker" />
         </div>
         <div className="absolute bottom-[21%] left-1/2 -translate-x-1/2 max-[899px]:bottom-5">
+          <div className="absolute bottom-0 left-1/2 h-[50px] w-[200px] -translate-x-1/2 rounded-[50%] bg-wine/50 blur-[16px] max-[899px]:h-[20px] max-[899px]:w-[80px] max-[899px]:blur-[7px]" />
           <Image
             src={assets.bishop}
             alt=""
             width={300}
             height={400}
             priority
-            className="piece-bishop h-[380px]! w-auto max-w-none! drop-shadow-[0_18px_14px_rgba(60,5,10,0.45)] max-[899px]:h-[150px]!"
+            className="piece-bishop relative h-[430px]! w-auto max-w-none! drop-shadow-[0_18px_14px_rgba(60,5,10,0.45)] max-[899px]:h-[150px]!"
           />
         </div>
       </div>

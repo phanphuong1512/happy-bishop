@@ -19,9 +19,9 @@ export function SitePage({ children }: { children: ReactNode }) {
 export type Piece = "bishop" | "rook" | "pawn";
 
 const pieceClass: Record<Piece, string> = {
-  bishop: "h-[330px]! max-[899px]:h-[170px]!",
-  rook: "h-[290px]! max-[899px]:h-[150px]!",
-  pawn: "h-[260px]! max-[899px]:h-[140px]!",
+  bishop: "h-[390px]! max-[899px]:h-[215px]!",
+  rook: "h-[330px]! max-[899px]:h-[185px]!",
+  pawn: "h-[290px]! max-[899px]:h-[165px]!",
 };
 
 export function PageHero({
@@ -49,20 +49,22 @@ export function PageHero({
         </div>
 
         <div
-          className="pointer-events-none relative h-[285px] min-[900px]:h-auto min-[900px]:max-[1199px]:origin-bottom min-[900px]:max-[1199px]:scale-[0.7]"
+          className="pointer-events-none relative h-[300px] min-[900px]:h-auto min-[900px]:max-[1199px]:origin-bottom min-[900px]:max-[1199px]:scale-[0.7]"
           aria-hidden="true"
         >
           <div className="absolute inset-x-0 bottom-[232px] max-[899px]:bottom-[124px] max-[899px]:scale-[0.56] max-[899px]:[transform-origin:50%_100%]">
             <div className="hero-floor checker" />
           </div>
-          <div className="absolute bottom-[184px] left-1/2 -translate-x-1/2 max-[899px]:bottom-[98px]">
+          {/* The piece art is tilted mid-air, so it hovers and casts its shadow on the board. */}
+          <div className="absolute bottom-[196px] left-1/2 h-[46px] w-[170px] -translate-x-1/2 rounded-[50%] bg-wine/45 blur-[14px] max-[899px]:bottom-[106px] max-[899px]:h-[26px] max-[899px]:w-[96px] max-[899px]:blur-[9px]" />
+          <div className="absolute bottom-[222px] left-1/2 -translate-x-1/2 max-[899px]:bottom-[116px]">
             <Image
               src={assets[piece]}
               alt=""
               width={300}
               height={400}
               priority
-              className={`piece-${piece} w-auto max-w-none! drop-shadow-[0_18px_14px_rgba(94,10,24,0.35)] ${pieceClass[piece]}`}
+              className={`piece-${piece} w-auto max-w-none! drop-shadow-[0_10px_10px_rgba(94,10,24,0.18)] ${pieceClass[piece]}`}
             />
           </div>
         </div>

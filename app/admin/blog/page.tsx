@@ -55,7 +55,7 @@ export default function AdminBlogManagementPage() {
 
   const fetchBlogs = useCallback(async () => {
     try {
-      const res = await fetch("/api/blogs");
+      const res = await fetch("/api/blogs", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       setBlogs(data.data ?? []);
@@ -102,14 +102,14 @@ export default function AdminBlogManagementPage() {
     if (!deletingPost) return;
     setDeleting(true);
     try {
-      const res = await fetch(`/api/blogs/${deletingPost.id || deletingPost.slug}`, { method: "DELETE" });
+      const res = await fetch(`/api/blogs/${deletingPost.id}`, { method: "DELETE" });
       const data = await res.json();
       if (res.ok && data.success) {
         showToast("Đã xóa bài viết");
-        fetchBlogs();
       } else {
         showToast(data.message || "Chưa xóa được bài viết.", true);
       }
+      fetchBlogs();
     } catch {
       showToast("Không kết nối được máy chủ. Bài viết chưa bị xóa.", true);
     } finally {
@@ -129,7 +129,7 @@ export default function AdminBlogManagementPage() {
     setSubmitting(true);
     setFormErrorMsg("");
 
-    const paragraphs = formData.content.split("\n\n").filter((p) => p.trim() !== "");
+    const paragraphs = formData.content.split(/\n\s*\n/).filter((p) => p.trim() !== "");
 
     const payload = {
       title: formData.title,

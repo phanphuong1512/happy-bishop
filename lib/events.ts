@@ -1,16 +1,6 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { emptyEvent, seedEvents, type EventInput, type EventItem } from "@/app/su-kien/data";
-
-type Statement = {
-  bind(...values: unknown[]): Statement;
-  all<T>(): Promise<{ results: T[] }>;
-  run(): Promise<{ meta: { changes: number } }>;
-};
-
-type Database = {
-  prepare(sql: string): Statement;
-  batch(statements: Statement[]): Promise<unknown>;
-};
+import { NoDatabaseError, getDatabase, type Database } from "@/lib/database";
+import { isRealDate, isRecord, isSafeImage, isSafeUrl, isSlug, lines, text } from "@/lib/validate";
 
 type Row = {
   id: number;
@@ -33,18 +23,6 @@ const CREATE_TABLE = `CREATE TABLE IF NOT EXISTS events (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 )`;
-
-export class NoDatabaseError extends Error {}
-
-/** null outside the Workers runtime, e.g. under plain `next start`. */
-async function getDatabase(): Promise<Database | null> {
-  try {
-    const { env } = await getCloudflareContext({ async: true });
-    return (env as unknown as { DB?: Database }).DB ?? null;
-  } catch {
-    return null;
-  }
-}
 
 function toColumns({ type, slug, title, shortTitle, date, ...details }: EventInput) {
   return [type, slug, title, shortTitle, date, JSON.stringify(details)];
@@ -139,20 +117,6 @@ export function todayInHanoi() {
   return new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
 }
 
-const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
-const lines = (value: unknown) => (Array.isArray(value) ? value.map(text).filter(Boolean) : []);
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null;
-
-function isRealDate(date: string) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
-  const parsed = new Date(`${date}T00:00:00Z`);
-  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(date);
-}
-
-/** Only site paths and web addresses, so a link can never run script. */
-const isSafeUrl = (url: string) => /^\/(?![/\\])/.test(url) || /^https?:\/\//i.test(url);
-
 /** Cleans up a request body, or returns the message to show the admin. */
 export function parseEvent(body: unknown): EventInput | string {
   if (!isRecord(body)) return "Dữ liệu gửi lên không hợp lệ.";
@@ -164,12 +128,12 @@ export function parseEvent(body: unknown): EventInput | string {
   const date = text(body.date);
   if (!title) return "Nhập tên sự kiện.";
   if (!isRealDate(date)) return "Chọn ngày diễn ra.";
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+  if (!isSlug(slug)) {
     return "Đường dẫn chỉ gồm chữ thường không dấu, số và dấu gạch ngang.";
   }
 
   const coverImage = text(body.coverImage);
-  if (coverImage && !isSafeUrl(coverImage) && !coverImage.startsWith("data:image/")) {
+  if (coverImage && !isSafeImage(coverImage)) {
     return "Ảnh sự kiện không hợp lệ. Tải ảnh khác lên.";
   }
 

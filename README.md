@@ -2,7 +2,13 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+First, copy `.env.example` to `.env.local` and fill it in, then create the local database (it is separate from the live one):
+
+```bash
+npx wrangler d1 execute happy-bishop --local --file schema.sql
+```
+
+Then run the development server:
 
 ```bash
 npm run dev
